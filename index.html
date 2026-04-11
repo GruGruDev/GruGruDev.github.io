@@ -3,111 +3,831 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bug — IT Systems & Automation</title>
-  <meta name="description" content="Portfolio của Bug — IT Systems, Automation & Cybersecurity." />
+  <title>Bug — Cybersecurity & IT Systems Infrastructure</title>
+  <meta name="description" content="Portfolio chuyên IT Infrastructure, Cybersecurity, System Administration & Automation" />
+  <meta property="og:title" content="Bug — IT Infrastructure & Systems" />
+  <meta property="og:description" content="Quản trị hạ tầng IT, An ninh mạng, DevOps & Automation" />
+  <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0f172a" />
-
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='22' width='100' height='100' fill='url(%23g)'/%3E%3Ctext x='50%25' y='60%25' text-anchor='middle' font-size='60'%3E%F0%9F%94%90%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <style>
-    body{margin:0;font-family:Arial;background:#0b1020;color:#e5e7eb}
-    .wrap{max-width:1100px;margin:auto;padding:20px}
-    h1,h2{margin:0 0 10px}
-    .card{background:#101832;padding:20px;border-radius:12px;margin-bottom:20px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-    .tile{background:#1a2445;padding:15px;border-radius:10px}
-    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    :root{
+      --bg:#0b1020; --panel:#101832; --text:#e5e7eb; --muted:#9aa4b2;
+      --brand:#60a5fa; --brand-2:#22d3ee; --accent:#a78bfa; --ok:#34d399;
+      --warning:#f59e0b; --danger:#ef4444;
+      --border:rgba(255,255,255,.08); --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, ui-sans-serif, system-ui;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;background:var(--bg)}
+    .wrap{max-width:1200px;margin:0 auto;padding:28px}
+    header{position:sticky;top:0;backdrop-filter:saturate(1.2) blur(10px);background:rgba(11,16,32,.9);border-bottom:1px solid var(--border);z-index:50;animation:slideDown .7s ease}
+    nav{display:flex;gap:14px;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:10px 28px}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px}
+    .brand .logo{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 16px rgba(34,211,238,.25);animation:rotate 8s linear infinite}
+    .links a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:10px;border:1px solid transparent;opacity:0;animation:fadeInUp .7s .2s forwards;font-size:13px;transition:all .2s}
+    .links a:hover{color:var(--text);border-color:var(--border);background:rgba(255,255,255,.05)}
+    #bg-canvas{position:fixed;inset:0;z-index:-2}
+    .blob{position:fixed;filter:blur(60px);opacity:.4;z-index:-1;animation:float 18s ease-in-out infinite}
+    .blob.a{width:520px;height:520px;left:-120px;top:-120px;background:radial-gradient(closest-side,var(--brand),transparent)}
+    .blob.b{width:420px;height:420px;right:-80px;top:10vh;background:radial-gradient(closest-side,var(--accent),transparent);animation-duration:22s}
+    .blob.c{width:480px;height:480px;left:20vw;bottom:-160px;background:radial-gradient(closest-side,var(--brand-2),transparent);animation-duration:26s}
+    .hero{display:grid;gap:28px;align-items:center;padding:70px 0}
+    .card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;opacity:0;transform:translateY(30px)}
+    .card.visible{opacity:1;transform:translateY(0);transition:all .8s ease}
+    h1{font-size:44px;line-height:1.2;margin:0 0 10px;font-weight:800}
+    h2{font-size:26px;margin:0 0 16px;font-weight:700}
+    h3{font-size:16px;margin:0 0 8px;font-weight:700}
+    .grad{background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+    .subtitle{color:var(--muted);max-width:70ch;font-size:15px}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+    .badge{border:1px solid var(--border);padding:6px 10px;border-radius:999px;font:600 12px/1 var(--sans);background:rgba(255,255,255,.06);display:inline-block;opacity:0;animation:pop .5s ease forwards;transition:all .2s}
+    .badge:hover{background:rgba(255,255,255,.12);transform:scale(1.05)}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .btn{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);background:rgba(255,255,255,.05);padding:10px 16px;border-radius:12px;color:var(--text);text-decoration:none;opacity:0;animation:fadeIn .8s ease forwards;font-size:13px;font-weight:600;transition:all .2s;cursor:pointer}
+    .btn:hover{transform:scale(1.06) translateY(-2px);background:rgba(255,255,255,.1);border-color:var(--brand)}
+    .btn a{text-decoration:none;color:inherit}
+    .section-title{display:flex;align-items:center;gap:12px;margin:0 0 20px;opacity:0;animation:fadeIn .8s ease forwards}
+    .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tile{padding:20px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.04);transition:all .3s ease;position:relative;overflow:hidden}
+    .tile::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(96,165,250,.05),transparent);opacity:0;transition:opacity .3s}
+    .tile:hover{transform:translateY(-4px);background:rgba(255,255,255,.06);border-color:var(--brand);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+    .tile:hover::before{opacity:1}
+    .tile strong{color:var(--brand);font-size:14px}
+    .tile p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+    .responsibility-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .resp-item{border:1px solid var(--border);border-radius:12px;padding:16px;background:rgba(255,255,255,.03);transition:all .3s;position:relative}
+    .resp-item.specialized{border-left:3px solid var(--brand)}
+    .resp-item.support{border-left:3px solid var(--accent)}
+    .resp-item:hover{background:rgba(255,255,255,.05);transform:translateX(4px)}
+    .resp-icon{display:inline-block;font-size:20px;margin-right:8px}
+    .resp-title{font-weight:700;margin:4px 0;font-size:14px}
+    .resp-freq{font-size:11px;color:var(--ok);background:rgba(52,211,153,.15);padding:2px 6px;border-radius:4px;display:inline-block;margin-top:6px}
+    .resp-challenge{font-size:12px;color:var(--warning);margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+    .projects .project{padding:18px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.04);transition:all .3s}
+    .project:hover{background:rgba(255,255,255,.06);transform:translateY(-3px);border-color:var(--brand)}
+    .project h3{margin:0 0 6px;font-size:15px}
+    .project p{margin:6px 0;font-size:13px;color:var(--muted)}
+    .project .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+    .stat{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+    .stat-num{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .stat-label{font-size:12px;color:var(--muted);margin-top:6px}
+    footer{color:var(--muted);border-top:1px solid var(--border);margin-top:40px;padding:28px 0;text-align:center;font-size:13px}
+    @media (max-width: 1024px){.grid{grid-template-columns:repeat(2,1fr)}.responsibility-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 640px){.grid{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr}h1{font-size:32px}h2{font-size:22px}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+    @keyframes shine{0%{background-position:0%}100%{background-position:200%}}
+    @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+    @keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px)}}
+    #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0;z-index:60}
+    #toTop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--text);opacity:0;pointer-events:none;font-weight:700;transition:all .3s}
+    #toTop.show{opacity:1;pointer-events:auto}
+    #toTop:hover{background:rgba(255,255,255,.12);transform:scale(1.1)}
+    .links a.active{color:var(--brand);border-color:var(--brand);background:rgba(96,165,250,.1)}
+    [data-theme="light"]{--bg:#f9fafb;--panel:#ffffff;--text:#0b1020;--muted:#6b7280;--border:rgba(0,0,0,.08)}
+    [data-theme="light"] .badge{background:rgba(0,0,0,.06)}
+    [data-theme="light"] .tile{background:rgba(0,0,0,.04)}
+    [data-theme="light"] .resp-item{background:rgba(0,0,0,.03)}
+    [data-theme="light"] header{background:rgba(249,250,251,.95)}
   </style>
 </head>
-
 <body>
-<div class="wrap">
+  <div id="progress"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <button id="toTop" aria-label="Back to top">↑</button>
+  <header>
+    <nav>
+      <div class="brand"><div class="logo">🔐</div><span>Bug</span></div>
+      <div class="links">
+        <button id="langToggle" class="btn" style="opacity:1">🌐 EN/VI</button>
+        <button id="themeToggle" class="btn" style="opacity:1">🌓 Theme</button>
+        <a href="#about" data-en="About" data-vi="Giới thiệu">Giới thiệu</a>
+        <a href="#responsibilities" data-en="Responsibilities" data-vi="Trách nhiệm">Trách nhiệm</a>
+        <a href="#highlights" data-en="Highlights" data-vi="Highlights">Highlights</a>
+        <a href="#timeline" data-en="Timeline" data-vi="Timeline">Timeline</a>
+        <a href="#contact" data-en="Contact" data-vi="Liên hệ">Liên hệ</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="about">
+      <div class="card visible">
+        <h1><span class="grad" data-en="IT Infrastructure" data-vi="IT Infrastructure">IT Infrastructure</span> <span data-en="& Systems" data-vi="& Hệ thống">& Hệ thống</span></h1>
+        <p class="subtitle" data-en="Manage IT infrastructure from internal networks to data backups. Specializing in security, 24/7 operations, cost optimization and process automation. Building systems that are safe — stable — scalable." data-vi="Quản trị hạ tầng IT từ mạng nội bộ đến backup dữ liệu. Chuyên bảo mật, vận hành 24/7, tối ưu chi phí và tự động hóa quy trình. Xây dựng hệ thống an toàn — ổn định — khả năng mở rộng.">Quản trị hạ tầng IT từ mạng nội bộ đến backup dữ liệu. Chuyên bảo mật, vận hành 24/7, tối ưu chi phí và tự động hóa quy trình. Xây dựng hệ thống an toàn — ổn định — khả năng mở rộng.</p>
+        <div class="badges">
+          <span class="badge" data-en="Infrastructure" data-vi="Infrastructure">Infrastructure</span>
+          <span class="badge" data-en="Networking & Security" data-vi="Mạng & Bảo mật">Mạng & Bảo mật</span>
+          <span class="badge" data-en="System Admin" data-vi="System Admin">System Admin</span>
+          <span class="badge" data-en="Automation" data-vi="Automation">Automation</span>
+          <span class="badge" data-en="24/7 Operations" data-vi="Vận hành 24/7">Vận hành 24/7</span>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#responsibilities" data-en="📋 View Responsibilities" data-vi="📋 Xem Trách Nhiệm">📋 Xem Trách Nhiệm</a>
+          <a class="btn" href="#timeline" data-en="🕘 Timeline" data-vi="🕘 Timeline">🕘 Timeline</a>
+          <a class="btn" href="cv.pdf" download data-en="⬇️ Download CV" data-vi="⬇️ Tải CV">⬇️ Tải CV</a>
+        </div>
+      </div>
+    </section>
 
-  <!-- HERO -->
-  <div class="card">
-    <h1>Bug — IT Systems & Automation Engineer</h1>
-    <p>
-      Xây dựng và vận hành hệ thống nội bộ cho doanh nghiệp: từ hạ tầng, bảo mật đến automation.  
-      Chuyên biến quy trình thủ công thành hệ thống tối ưu — giảm chi phí, tăng hiệu suất.
-    </p>
-  </div>
+    <section id="highlights" class="card">
+      <div class="section-title"><span class="dot"></span><h2 data-en="Infrastructure Overview" data-vi="Infrastructure Overview">Infrastructure Overview</h2></div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label" data-en="Servers (2 Physical + 1 VPS)" data-vi="Servers (2 Physical + 1 VPS)">Servers (2 Physical + 1 VPS)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">20TB</div>
+          <div class="stat-label" data-en="NAS Storage & Backup" data-vi="NAS Storage & Backup">NAS Storage & Backup</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">13</div>
+          <div class="stat-label" data-en="Core Responsibilities" data-vi="Core Responsibilities">Core Responsibilities</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label" data-en="Operations & Monitoring" data-vi="Operations & Monitoring">Operations & Monitoring</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="tile">
+          <strong data-en="🌐 Network & Security" data-vi="🌐 Mạng & Bảo mật">🌐 Mạng & Bảo mật</strong>
+          <p data-en="MikroTik routing, VLAN segmentation, VPN remote access, firewall policies, baseline hardening." data-vi="MikroTik routing, VLAN segmentation, VPN remote access, firewall policies, baseline hardening.">MikroTik routing, VLAN segmentation, VPN remote access, firewall policies, baseline hardening.</p>
+        </div>
+        <div class="tile">
+          <strong data-en="💾 Storage & Backup" data-vi="💾 Lưu trữ & Backup">💾 Lưu trữ & Backup</strong>
+          <p data-en="20TB NAS, multi-tiered backup, disaster recovery, periodic verification & data integrity." data-vi="20TB NAS, multi-tiered backup, disaster recovery, periodic verification & data integrity.">20TB NAS, multi-tiered backup, disaster recovery, periodic verification & data integrity.</p>
+        </div>
+        <div class="tile">
+          <strong data-en="⚙️ System Operations" data-vi="⚙️ Vận hành Hệ thống">⚙️ Vận hành Hệ thống</strong>
+          <p data-en="Linux/Windows administration, user account management, asset tracking, real-time monitoring." data-vi="Linux/Windows administration, user account management, asset tracking, real-time monitoring.">Linux/Windows administration, user account management, asset tracking, real-time monitoring.</p>
+        </div>
+        <div class="tile">
+          <strong data-en="🔍 Risk & Compliance" data-vi="🔍 Rủi ro & Tuân thủ">🔍 Rủi ro & Tuân thủ</strong>
+          <p data-en="Security assessments, baseline audits, vulnerability management, system hardening checklists." data-vi="Security assessments, baseline audits, vulnerability management, system hardening checklists.">Security assessments, baseline audits, vulnerability management, system hardening checklists.</p>
+        </div>
+        <div class="tile">
+          <strong data-en="🤖 Automation" data-vi="🤖 Tự động hóa">🤖 Tự động hóa</strong>
+          <p data-en="Telegram bot reporting, Skycom system development, infrastructure code, systemd services." data-vi="Telegram bot reporting, Skycom system development, infrastructure code, systemd services.">Telegram bot reporting, Skycom system development, infrastructure code, systemd services.</p>
+        </div>
+        <div class="tile">
+          <strong data-en="💰 Cost Optimization" data-vi="💰 Tối ưu Chi phí">💰 Tối ưu Chi phí</strong>
+          <p data-en="Service cost analysis, carrier negotiation, infrastructure efficiency improvements, budgeting." data-vi="Service cost analysis, carrier negotiation, infrastructure efficiency improvements, budgeting.">Service cost analysis, carrier negotiation, infrastructure efficiency improvements, budgeting.</p>
+        </div>
+      </div>
+    </section>
 
-  <!-- IMPACT -->
-  <div class="card">
-    <h2>Core Impact</h2>
-    <div class="grid">
-      <div class="tile">
-        <strong>System Ownership</strong><br/>
-        Tiếp quản & vận hành Skycom từ bên thứ 3
+    <section id="responsibilities" class="card">
+      <div class="section-title"><span class="dot"></span><h2 data-en="Core Responsibilities" data-vi="Trách Nhiệm Chính">Trách Nhiệm Chính</h2></div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:20px" data-en="13 key responsibilities spanning infrastructure management, security, automation, and operations support." data-vi="13 trách nhiệm chính bao gồm quản lý hạ tầng, bảo mật, tự động hóa và hỗ trợ vận hành.">13 trách nhiệm chính bao gồm quản lý hạ tầng, bảo mật, tự động hóa và hỗ trợ vận hành.</p>
+      
+      <h3 style="color:var(--brand);margin-top:24px;margin-bottom:12px" data-en="🔧 Specialized IT Responsibilities (10)" data-vi="🔧 Chuyên môn IT (10)">🔧 Chuyên môn IT (10)</h3>
+      <div class="responsibility-grid">
+        <div class="resp-item specialized">
+          <div class="resp-icon">🌐</div>
+          <div class="resp-title">Network Management & Monitoring</div>
+          <p style="font-size:12px;margin:4px 0">Quản lý & giám sát hệ thống mạng nội bộ</p>
+          <div class="resp-freq">Hằng ngày</div>
+          <div class="resp-challenge">⚠️ Chưa có tool monitoring tập trung</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">🚨</div>
+          <div class="resp-title">Infrastructure Incident Response</div>
+          <p style="font-size:12px;margin:4px 0">Xử lý sự cố hạ tầng (mạng, server, thiết bị)</p>
+          <div class="resp-freq">Hằng ngày + Overtime</div>
+          <div class="resp-challenge">⚠️ Phụ thuộc thông tin từ các phòng ban</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">🔐</div>
+          <div class="resp-title">Access Control & Permissions</div>
+          <p style="font-size:12px;margin:4px 0">Quản lý tài khoản & phân quyền hệ thống</p>
+          <div class="resp-freq">Hằng ngày</div>
+          <div class="resp-challenge">⚠️ Chưa có quy trình phân quyền chuẩn</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">📦</div>
+          <div class="resp-title">IT Asset Management</div>
+          <p style="font-size:12px;margin:4px 0">Quản lý tài sản công nghệ & kiểm kê</p>
+          <div class="resp-freq">Hằng ngày</div>
+          <div class="resp-challenge">⚠️ Chưa có hệ thống quản lý tập trung</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">💾</div>
+          <div class="resp-title">Data Backup & Recovery</div>
+          <p style="font-size:12px;margin:4px 0">Backup dữ liệu định kỳ & đảm bảo an toàn</p>
+          <div class="resp-freq">Chu kỳ + Overtime</div>
+          <div class="resp-challenge">⚠️ Dung lượng lưu trữ hạn chế</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">📊</div>
+          <div class="resp-title">Cost Optimization & Budgeting</div>
+          <p style="font-size:12px;margin:4px 0">Tối ưu chi phí dịch vụ mạng & hệ thống</p>
+          <div class="resp-freq">Chu kỳ</div>
+          <div class="resp-challenge">⚠️ Thiếu dữ liệu tổng hợp chi phí</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">🔍</div>
+          <div class="resp-title">Security & Risk Assessment</div>
+          <p style="font-size:12px;margin:4px 0">Kiểm tra & đánh giá rủi ro hệ thống</p>
+          <div class="resp-freq">Chu kỳ</div>
+          <div class="resp-challenge">⚠️ Chưa có checklist chuẩn</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">🏗️</div>
+          <div class="resp-title">Skycom System Management</div>
+          <p style="font-size:12px;margin:4px 0">Quản lý, vận hành & phát triển hệ thống Skycom</p>
+          <div class="resp-freq">Hằng ngày + Overtime</div>
+          <div class="resp-challenge">⚠️ Tài liệu hạn chế từ bên thứ 3</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">🤖</div>
+          <div class="resp-title">Telegram Bot Development</div>
+          <p style="font-size:12px;margin:4px 0">Phát triển bot tự động hóa (kho, GDB, báo cáo)</p>
+          <div class="resp-freq">Hằng ngày + Overtime</div>
+          <div class="resp-challenge">⚠️ Chưa có hệ thống quản lý tập trung</div>
+        </div>
+        <div class="resp-item specialized">
+          <div class="resp-icon">💡</div>
+          <div class="resp-title">System Optimization & Innovation</div>
+          <p style="font-size:12px;margin:4px 0">Tối ưu vận hành, cải tiến & tự động hóa</p>
+          <div class="resp-freq">Chu kỳ</div>
+          <div class="resp-challenge">✅ Chủ động định hướng phát triển</div>
+        </div>
       </div>
-      <div class="tile">
-        <strong>Automation</strong><br/>
-        Bot Telegram quản lý kho, GDB, báo cáo
-      </div>
-      <div class="tile">
-        <strong>Efficiency</strong><br/>
-        Tối ưu quy trình nội bộ, giảm thao tác thủ công
-      </div>
-    </div>
-  </div>
 
-  <!-- SKILLS -->
-  <div class="card">
-    <h2>Skills</h2>
-    <div class="grid">
-      <div class="tile">
-        <strong>System</strong><br/>
-        Linux, Server, NAS, Backup
+      <h3 style="color:var(--accent);margin-top:28px;margin-bottom:12px" data-en="🤝 Cross-Functional Support (3)" data-vi="🤝 Hỗ trợ Liên chức năng (3)">🤝 Hỗ trợ Liên chức năng (3)</h3>
+      <div class="responsibility-grid">
+        <div class="resp-item support">
+          <div class="resp-icon">📄</div>
+          <div class="resp-title">GDB System Support</div>
+          <p style="font-size:12px;margin:4px 0">Hỗ trợ xử lý GDB khi nhân sự vắng mặt</p>
+          <div class="resp-freq">Chu kỳ (On-call)</div>
+          <div class="resp-challenge">⚠️ Phụ thuộc nhiều bộ phận</div>
+        </div>
+        <div class="resp-item support">
+          <div class="resp-icon">💳</div>
+          <div class="resp-title">Cashier Operations Support</div>
+          <p style="font-size:12px;margin:4px 0">Hỗ trợ quầy cashier khi thiếu nhân sự</p>
+          <div class="resp-freq">Chu kỳ (On-call)</div>
+          <div class="resp-challenge">⚠️ Không thuộc chuyên môn chính</div>
+        </div>
+        <div class="resp-item support">
+          <div class="resp-icon">✉️</div>
+          <div class="resp-title">Internal Communication Support</div>
+          <p style="font-size:12px;margin:4px 0">Hỗ trợ gửi thư & chứng từ nội bộ</p>
+          <div class="resp-freq">Chu kỳ (As-needed)</div>
+          <div class="resp-challenge">⚠️ Công việc phát sinh</div>
+        </div>
       </div>
-      <div class="tile">
-        <strong>Automation</strong><br/>
-        Telegram Bot, Workflow
-      </div>
-      <div class="tile">
-        <strong>Network</strong><br/>
-        VPN, Firewall, VLAN
-      </div>
-    </div>
-  </div>
 
-  <!-- PROJECTS -->
-  <div class="card">
-    <h2>Projects</h2>
-    <div class="grid">
-      <div class="tile">
-        <strong>Skycom System</strong><br/>
-        Tiếp quản, fix lỗi, phát triển hệ thống nội bộ
+      <h3 style="color:var(--ok);margin-top:28px;margin-bottom:12px" data-en="👁️ Business Intelligence & Verification (1)" data-vi="👁️ Business Intelligence & Xác minh (1)">👁️ Business Intelligence & Xác minh (1)</h3>
+      <div class="responsibility-grid">
+        <div class="resp-item">
+          <div class="resp-icon">✓</div>
+          <div class="resp-title">Order & Customer Data Verification</div>
+          <p style="font-size:12px;margin:4px 0">Kiểm tra & xác minh đơn hàng, thông tin khách hàng</p>
+          <div class="resp-freq">Hằng ngày + Overtime</div>
+          <div class="resp-challenge">⚠️ Khối lượng lớn, cần sẵn sàng liên tục</div>
+        </div>
       </div>
-      <div class="tile">
-        <strong>Telegram Automation</strong><br/>
-        Bot quản lý kho, GDB, báo cáo
+    </section>
+
+    <section id="timeline" class="card">
+      <div class="section-title"><span class="dot"></span><h2>Career Timeline</h2></div>
+      <ol id="tl" style="list-style:none;padding:0;margin:0;display:grid;gap:12px"></ol>
+    </section>
+
+    <section id="contact" class="card">
+      <div class="section-title"><span class="dot"></span><h2 data-en="Get In Touch" data-vi="Liên hệ">Liên hệ</h2></div>
+      <div style="display:grid;gap:12px;font-size:14px">
+        <p><span data-en="📧 Email:" data-vi="📧 Email:">📧 Email:</span> <a href="mailto:nguyentritai210804@gmail.com" style="color:var(--brand);text-decoration:none">nguyentritai210804@gmail.com</a></p>
+        <p><span data-en="🐙 GitHub:" data-vi="🐙 GitHub:">🐙 GitHub:</span> <a href="https://github.com/GruGruDev" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none">github.com/GruGruDe</a></p>
+        <p><span data-en="💼 LinkedIn:" data-vi="💼 LinkedIn:">💼 LinkedIn:</span> <a href="https://www.linkedin.com/in/nguyentritai2108/" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none">linkedin.com/in/nguyentritai2108</a></p>
       </div>
-      <div class="tile">
-        <strong>IT Infrastructure</strong><br/>
-        3 servers, NAS 20TB, network nội bộ
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- TIMELINE -->
-  <div class="card">
-    <h2>Timeline</h2>
-    <ul>
-      <li>2025 → nay: IT Systems & Automation</li>
-      <li>2025: Skycom System Ownership</li>
-      <li>2025: Telegram Automation Bots</li>
-      <li>2024 → nay: IT Infrastructure</li>
-      <li>2019 → 2024: CNTT</li>
-    </ul>
-  </div>
+    <footer>
+      © <span id="year"></span> Bug — Infrastructure & Systems Management. Built with 💙 & precision.
+    </footer>
+  </main>
+  <script>
+    // ===== TRANSLATIONS OBJECT =====
+    const translations = {
+      vi: {
+        // Navigation
+        about: "Giới thiệu",
+        responsibilities: "Trách nhiệm",
+        highlights: "Highlights",
+        timeline: "Timeline",
+        contact: "Liên hệ",
+        
+        // Hero
+        heroTitle1: "IT Infrastructure",
+        heroTitle2: "& Hệ thống",
+        heroSubtitle: "Quản trị hạ tầng IT từ mạng nội bộ đến backup dữ liệu. Chuyên bảo mật, vận hành 24/7, tối ưu chi phí và tự động hóa quy trình. Xây dựng hệ thống an toàn — ổn định — khả năng mở rộng.",
+        
+        // Badges
+        badgeInfra: "Infrastructure",
+        badgeNet: "Mạng & Bảo mật",
+        badgeAdmin: "System Admin",
+        badgeAuto: "Automation",
+        badge24: "Vận hành 24/7",
+        
+        // Buttons
+        btnResponsibilities: "📋 Xem Trách Nhiệm",
+        btnTimeline: "🕘 Timeline",
+        btnDownload: "⬇️ Tải CV",
+        
+        // Highlights
+        highlightsTitle: "Infrastructure Overview",
+        servers: "Servers (2 Physical + 1 VPS)",
+        nas: "NAS Storage & Backup",
+        responsibilities: "Core Responsibilities",
+        operations: "Operations & Monitoring",
+        
+        tileNetwork: "🌐 Mạng & Bảo mật",
+        tileNetworkDesc: "MikroTik routing, VLAN segmentation, VPN remote access, firewall policies, baseline hardening.",
+        
+        tileStorage: "💾 Lưu trữ & Backup",
+        tileStorageDesc: "20TB NAS, multi-tiered backup, disaster recovery, periodic verification & data integrity.",
+        
+        tileSystem: "⚙️ Vận hành Hệ thống",
+        tileSystemDesc: "Linux/Windows administration, user account management, asset tracking, real-time monitoring.",
+        
+        tileRisk: "🔍 Rủi ro & Tuân thủ",
+        tileRiskDesc: "Security assessments, baseline audits, vulnerability management, system hardening checklists.",
+        
+        tileAutomation: "🤖 Tự động hóa",
+        tileAutomationDesc: "Telegram bot reporting, Skycom system development, infrastructure code, systemd services.",
+        
+        tileCost: "💰 Tối ưu Chi phí",
+        tileCostDesc: "Service cost analysis, carrier negotiation, infrastructure efficiency improvements, budgeting.",
+        
+        // Responsibilities Section
+        respTitle: "Trách Nhiệm Chính",
+        respSubtitle: "13 trách nhiệm chính bao gồm quản lý hạ tầng, bảo mật, tự động hóa và hỗ trợ vận hành.",
+        respSpecialized: "🔧 Chuyên môn IT (10)",
+        respSupport: "🤝 Hỗ trợ Liên chức năng (3)",
+        respBusiness: "👁️ Business Intelligence & Xác minh (1)",
+        
+        // Network Management
+        networkMgmt: "Quản lý & Giám sát Mạng",
+        networkDesc: "Quản lý & giám sát hệ thống mạng nội bộ",
+        dailyFreq: "Hằng ngày",
+        challenge1: "⚠️ Chưa có tool monitoring tập trung",
+        
+        // Incident Response
+        incidentResp: "Xử lý Sự cố Hạ tầng",
+        incidentDesc: "Xử lý sự cố hạ tầng (mạng, server, thiết bị)",
+        overtime: "Hằng ngày + Overtime",
+        challenge2: "⚠️ Phụ thuộc thông tin từ các phòng ban",
+        
+        // Access Control
+        accessControl: "Kiểm soát Truy cập & Quyền hạn",
+        accessDesc: "Quản lý tài khoản & phân quyền hệ thống",
+        challenge3: "⚠️ Chưa có quy trình phân quyền chuẩn",
+        
+        // Asset Management
+        assetMgmt: "Quản lý Tài sản IT",
+        assetDesc: "Quản lý tài sản công nghệ & kiểm kê",
+        challenge4: "⚠️ Chưa có hệ thống quản lý tập trung",
+        
+        // Backup
+        backup: "Backup & Phục hồi Dữ liệu",
+        backupDesc: "Backup dữ liệu định kỳ & đảm bảo an toàn",
+        cyclic: "Chu kỳ + Overtime",
+        challenge5: "⚠️ Dung lượng lưu trữ hạn chế",
+        
+        // Cost Optimization
+        costOptim: "Tối ưu Chi phí & Ngân sách",
+        costDesc: "Tối ưu chi phí dịch vụ mạng & hệ thống",
+        cycleFreq: "Chu kỳ",
+        challenge6: "⚠️ Thiếu dữ liệu tổng hợp chi phí",
+        
+        // Security
+        security: "Bảo mật & Đánh giá Rủi ro",
+        securityDesc: "Kiểm tra & đánh giá rủi ro hệ thống",
+        challenge7: "⚠️ Chưa có checklist chuẩn",
+        
+        // Skycom
+        skycom: "Quản lý Hệ thống Skycom",
+        skycomDesc: "Quản lý, vận hành & phát triển hệ thống Skycom",
+        challenge8: "⚠️ Tài liệu hạn chế từ bên thứ 3",
+        
+        // Telegram Bot
+        telegramBot: "Phát triển Telegram Bot",
+        botDesc: "Phát triển bot tự động hóa (kho, GDB, báo cáo)",
+        challenge9: "⚠️ Chưa có hệ thống quản lý tập trung",
+        
+        // Optimization
+        optimization: "Tối ưu & Đổi mới Hệ thống",
+        optDesc: "Tối ưu vận hành, cải tiến & tự động hóa",
+        success: "✅ Chủ động định hướng phát triển",
+        
+        // Support tasks
+        gdbSupport: "Hỗ trợ Hệ thống GDB",
+        gdbDesc: "Hỗ trợ xử lý GDB khi nhân sự vắng mặt",
+        onCall: "Chu kỳ (On-call)",
+        challenge10: "⚠️ Phụ thuộc nhiều bộ phận",
+        
+        cashierSupport: "Hỗ trợ Vận hành Cashier",
+        cashierDesc: "Hỗ trợ quầy cashier khi thiếu nhân sự",
+        challenge11: "⚠️ Không thuộc chuyên môn chính",
+        
+        commSupport: "Hỗ trợ Giao tiếp Nội bộ",
+        commDesc: "Hỗ trợ gửi thư & chứng từ nội bộ",
+        challenge12: "⚠️ Công việc phát sinh",
+        
+        // Order verification
+        orderVerif: "Xác minh Đơn hàng & Dữ liệu Khách hàng",
+        orderDesc: "Kiểm tra & xác minh đơn hàng, thông tin khách hàng",
+        challenge13: "⚠️ Khối lượng lớn, cần sẵn sàng liên tục",
+        
+        // Footer
+        footerText: "© {year} Bug — Infrastructure & Systems Management. Built with 💙 & precision."
+      },
+      en: {
+        // Navigation
+        about: "About",
+        responsibilities: "Responsibilities",
+        highlights: "Highlights",
+        timeline: "Timeline",
+        contact: "Contact",
+        
+        // Hero
+        heroTitle1: "IT Infrastructure",
+        heroTitle2: "& Systems",
+        heroSubtitle: "Manage IT infrastructure from internal networks to data backups. Specializing in security, 24/7 operations, cost optimization and process automation. Building systems that are safe — stable — scalable.",
+        
+        // Badges
+        badgeInfra: "Infrastructure",
+        badgeNet: "Networking & Security",
+        badgeAdmin: "System Admin",
+        badgeAuto: "Automation",
+        badge24: "24/7 Operations",
+        
+        // Buttons
+        btnResponsibilities: "📋 View Responsibilities",
+        btnTimeline: "🕘 Timeline",
+        btnDownload: "⬇️ Download CV",
+        
+        // Highlights
+        highlightsTitle: "Infrastructure Overview",
+        servers: "Servers (2 Physical + 1 VPS)",
+        nas: "NAS Storage & Backup",
+        responsibilities: "Core Responsibilities",
+        operations: "Operations & Monitoring",
+        
+        tileNetwork: "🌐 Network & Security",
+        tileNetworkDesc: "MikroTik routing, VLAN segmentation, VPN remote access, firewall policies, baseline hardening.",
+        
+        tileStorage: "💾 Storage & Backup",
+        tileStorageDesc: "20TB NAS, multi-tiered backup, disaster recovery, periodic verification & data integrity.",
+        
+        tileSystem: "⚙️ System Operations",
+        tileSystemDesc: "Linux/Windows administration, user account management, asset tracking, real-time monitoring.",
+        
+        tileRisk: "🔍 Risk & Compliance",
+        tileRiskDesc: "Security assessments, baseline audits, vulnerability management, system hardening checklists.",
+        
+        tileAutomation: "🤖 Automation",
+        tileAutomationDesc: "Telegram bot reporting, Skycom system development, infrastructure code, systemd services.",
+        
+        tileCost: "💰 Cost Optimization",
+        tileCostDesc: "Service cost analysis, carrier negotiation, infrastructure efficiency improvements, budgeting.",
+        
+        // Responsibilities Section
+        respTitle: "Core Responsibilities",
+        respSubtitle: "13 key responsibilities spanning infrastructure management, security, automation, and operations support.",
+        respSpecialized: "🔧 Specialized IT Responsibilities (10)",
+        respSupport: "🤝 Cross-Functional Support (3)",
+        respBusiness: "👁️ Business Intelligence & Verification (1)",
+        
+        // Network Management
+        networkMgmt: "Network Management & Monitoring",
+        networkDesc: "Quản lý & giám sát hệ thống mạng nội bộ",
+        dailyFreq: "Daily",
+        challenge1: "⚠️ Chưa có tool monitoring tập trung",
+        
+        // Incident Response
+        incidentResp: "Infrastructure Incident Response",
+        incidentDesc: "Xử lý sự cố hạ tầng (mạng, server, thiết bị)",
+        overtime: "Daily + Overtime",
+        challenge2: "⚠️ Phụ thuộc thông tin từ các phòng ban",
+        
+        // Access Control
+        accessControl: "Access Control & Permissions",
+        accessDesc: "Quản lý tài khoản & phân quyền hệ thống",
+        challenge3: "⚠️ Chưa có quy trình phân quyền chuẩn",
+        
+        // Asset Management
+        assetMgmt: "IT Asset Management",
+        assetDesc: "Quản lý tài sản công nghệ & kiểm kê",
+        challenge4: "⚠️ Chưa có hệ thống quản lý tập trung",
+        
+        // Backup
+        backup: "Data Backup & Recovery",
+        backupDesc: "Backup dữ liệu định kỳ & đảm bảo an toàn",
+        cyclic: "Cyclic + Overtime",
+        challenge5: "⚠️ Dung lượng lưu trữ hạn chế",
+        
+        // Cost Optimization
+        costOptim: "Cost Optimization & Budgeting",
+        costDesc: "Tối ưu chi phí dịch vụ mạng & hệ thống",
+        cycleFreq: "Cyclic",
+        challenge6: "⚠️ Thiếu dữ liệu tổng hợp chi phí",
+        
+        // Security
+        security: "Security & Risk Assessment",
+        securityDesc: "Kiểm tra & đánh giá rủi ro hệ thống",
+        challenge7: "⚠️ Chưa có checklist chuẩn",
+        
+        // Skycom
+        skycom: "Skycom System Management",
+        skycomDesc: "Quản lý, vận hành & phát triển hệ thống Skycom",
+        challenge8: "⚠️ Tài liệu hạn chế từ bên thứ 3",
+        
+        // Telegram Bot
+        telegramBot: "Telegram Bot Development",
+        botDesc: "Phát triển bot tự động hóa (kho, GDB, báo cáo)",
+        challenge9: "⚠️ Chưa có hệ thống quản lý tập trung",
+        
+        // Optimization
+        optimization: "System Optimization & Innovation",
+        optDesc: "Tối ưu vận hành, cải tiến & tự động hóa",
+        success: "✅ Proactive development direction",
+        
+        // Support tasks
+        gdbSupport: "GDB System Support",
+        gdbDesc: "Hỗ trợ xử lý GDB khi nhân sự vắng mặt",
+        onCall: "Cyclic (On-call)",
+        challenge10: "⚠️ Phụ thuộc nhiều bộ phận",
+        
+        cashierSupport: "Cashier Operations Support",
+        cashierDesc: "Hỗ trợ quầy cashier khi thiếu nhân sự",
+        challenge11: "⚠️ Not core competency",
+        
+        commSupport: "Internal Communication Support",
+        commDesc: "Hỗ trợ gửi thư & chứng từ nội bộ",
+        challenge12: "⚠️ As-needed tasks",
+        
+        // Order verification
+        orderVerif: "Order & Customer Data Verification",
+        orderDesc: "Kiểm tra & xác minh đơn hàng, thông tin khách hàng",
+        challenge13: "⚠️ Large volume, continuous availability",
+        
+        // Footer
+        footerText: "© {year} Bug — Infrastructure & Systems Management. Built with 💙 & precision."
+      }
+    };
 
-  <!-- CONTACT -->
-  <div class="card">
-    <h2>Contact</h2>
-    <p>Email: nguyentritai210804@gmail.com</p>
-    <p>GitHub: github.com/GruGruDe</p>
-    <p>LinkedIn: linkedin.com/in/nguyentritai2108</p>
-    <p><strong>Định hướng:</strong> IT System Lead / System Architect</p>
-  </div>
+    // ===== LANGUAGE DETECTION & SWITCHING =====
+    let currentLang = localStorage.getItem('language') || 'vi';
+    
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('language', lang);
+      document.documentElement.lang = lang;
+      setTimeout(() => {
+        updatePageContent();
+      }, 100);
+    }
 
-</div>
+    function updatePageContent() {
+      const t = translations[currentLang];
+      
+      // Update all elements with data-en and data-vi attributes
+      document.querySelectorAll('[data-en][data-vi]').forEach(el => {
+        try {
+          const text = currentLang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-vi');
+          if (text && el) {
+            if (el.tagName === 'A' || el.tagName === 'BUTTON' || el.tagName === 'SPAN') {
+              el.textContent = text;
+            } else {
+              el.textContent = text;
+            }
+          }
+        } catch(e) {
+          console.warn('Error updating element:', e);
+        }
+      });
+
+      // Update nav links
+      document.querySelectorAll('.links a[data-en]').forEach(link => {
+        try {
+          const text = currentLang === 'en' ? link.getAttribute('data-en') : link.getAttribute('data-vi');
+          if (text) link.textContent = text;
+        } catch(e) {
+          console.warn('Error updating nav:', e);
+        }
+      });
+
+      // Update footer
+      const footer = document.querySelector('footer');
+      if (footer) {
+        try {
+          const year = new Date().getFullYear();
+          footer.textContent = t.footerText.replace('{year}', year);
+        } catch(e) {
+          console.warn('Error updating footer:', e);
+        }
+      }
+    }
+
+    // Language toggle button
+    const langToggle = document.getElementById('langToggle');
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        const newLang = currentLang === 'vi' ? 'en' : 'vi';
+        setLanguage(newLang);
+      });
+    }
+
+    // Initialize language after page loads
+    window.addEventListener('load', () => {
+      setLanguage(currentLang);
+      document.documentElement.lang = currentLang;
+    });
+
+    // Also try to set it immediately
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        setLanguage(currentLang);
+      });
+    } else {
+      setLanguage(currentLang);
+    }
+
+    // ===== ORIGINAL SCRIPTS BELOW =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll',()=>{
+      const s = document.documentElement.scrollTop;
+      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progress.style.width = (s/h*100)+'%';
+    });
+    const cards = document.querySelectorAll('.card');
+    const io = new IntersectionObserver(entries=>{ 
+      entries.forEach(e=>{ 
+        if(e.isIntersecting) e.target.classList.add('visible'); 
+      }); 
+    },{threshold:.15});
+    cards.forEach(c=> io.observe(c));
+
+    const timeline = [
+      { when: "Hiện tại", whenEn: "Present", title: "IT Infrastructure Manager", titleEn: "IT Infrastructure Manager", note: "3 servers, 20TB NAS, 13 core responsibilities, 24/7 operations", noteEn: "3 servers, 20TB NAS, 13 core responsibilities, 24/7 operations" },
+      { when: "2025", whenEn: "2025", title: "Automation & Bot Development", titleEn: "Automation & Bot Development", note: "Telegram bot for revenue reporting, Skycom system enhancements", noteEn: "Telegram bot for revenue reporting, Skycom system enhancements" },
+      { when: "2025", whenEn: "2025", title: "SME NAS Infrastructure", titleEn: "SME NAS Infrastructure", note: "20TB storage system, VPN remote access, ACL-based department access control", noteEn: "20TB storage system, VPN remote access, ACL-based department access control" },
+      { when: "2024 → 2025", whenEn: "2024 → 2025", title: "Network Security & Hardening", titleEn: "Network Security & Hardening", note: "Multi-ISP routing, VLAN segmentation, VPN, firewall baseline & policy management", noteEn: "Multi-ISP routing, VLAN segmentation, VPN, firewall baseline & policy management" },
+      { when: "02/2024 → 05/2024", whenEn: "02/2024 → 05/2024", title: "Web Application Projects", titleEn: "Web Application Projects", note: "Fashion website, game platform with JWT auth, React & Node.js full-stack", noteEn: "Fashion website, game platform with JWT auth, React & Node.js full-stack" },
+      { when: "2019 → 2024", whenEn: "2019 → 2024", title: "Dalat College — IT (GPA 3.7/4)", titleEn: "Dalat College — IT (GPA 3.7/4)", note: "Graduated with distinction, practical infrastructure & systems focus", noteEn: "Graduated with distinction, practical infrastructure & systems focus" }
+    ];
+    const tl = document.getElementById('tl');
+    if(tl){ 
+      timeline.forEach((i,idx)=>{ 
+        const li = document.createElement('li'); 
+        li.style.cssText = "border:1px solid var(--border);border-radius:12px;padding:16px;background:rgba(255,255,255,.04);position:relative;overflow:hidden"; 
+        li.innerHTML = `
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <div style="min-width:110px;color:var(--brand);font-weight:700;font-size:13px;padding-top:2px" class="timeline-when">${i.when}</div>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:14px;margin-bottom:4px" class="timeline-title">${i.title}</div>
+              <div style="opacity:.85;font-size:13px;color:var(--muted)" class="timeline-note">${i.note}</div>
+            </div>
+          </div>
+        `; 
+        li.style.opacity=0; 
+        li.style.transform="translateY(10px)"; 
+        setTimeout(()=>{ 
+          li.style.transition="all .6s ease"; 
+          li.style.opacity=1; 
+          li.style.transform="translateY(0)"; 
+        }, 60*idx); 
+        tl.appendChild(li); 
+      }); 
+    }
+
+    // Theme toggle
+    const root = document.documentElement; 
+    const saved = localStorage.getItem('theme');
+    if(saved){ 
+      root.setAttribute('data-theme', saved); 
+    } else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches){ 
+      root.setAttribute('data-theme','light'); 
+    }
+    const toggleBtn = document.getElementById('themeToggle');
+    if(toggleBtn){ 
+      toggleBtn.addEventListener('click',()=>{ 
+        const current = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; 
+        root.setAttribute('data-theme', current); 
+        localStorage.setItem('theme', current); 
+      }); 
+    }
+
+    // Active nav links
+    const sections = ['about','responsibilities','highlights','timeline','contact'];
+    const navLinks = [...document.querySelectorAll('.links a')].filter(a=>a.getAttribute('href').startsWith('#'));
+    const toTop = document.getElementById('toTop');
+    
+    const updateNav = ()=>{
+      const scrollY = window.scrollY;
+      sections.forEach((id, idx)=>{ 
+        const el = document.getElementById(id); 
+        if(el){
+          const rect = el.getBoundingClientRect();
+          const isInView = rect.top < window.innerHeight/2 && rect.bottom > 0;
+          navLinks.forEach(a=>{ 
+            if(a.getAttribute('href') === '#'+id) a.classList.toggle('active', isInView); 
+          });
+        }
+      });
+      if(scrollY > 300) toTop.classList.add('show'); 
+      else toTop.classList.remove('show');
+    };
+    
+    window.addEventListener('scroll', updateNav, {passive:true}); 
+    updateNav();
+    toTop?.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Canvas background animation
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let w,h,particles=[]; 
+    const COUNT = 50;
+    function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
+    window.addEventListener('resize',resize); 
+    resize();
+    function rand(a,b){return Math.random()*(b-a)+a}
+    for(let i=0;i<COUNT;i++){ 
+      particles.push({
+        x:rand(0,w), 
+        y:rand(0,h), 
+        vx:rand(-.2,.2), 
+        vy:rand(-.2,.2), 
+        r:rand(0.5,1.5)
+      }); 
+    }
+    function step(){ 
+      ctx.clearRect(0,0,w,h); 
+      ctx.globalAlpha=0.6; 
+      ctx.fillStyle='#7dd3fc'; 
+      particles.forEach(p=>{ 
+        p.x+=p.vx; 
+        p.y+=p.vy; 
+        if(p.x<0||p.x>w) p.vx*=-1; 
+        if(p.y<0||p.y>h) p.vy*=-1; 
+        ctx.beginPath(); 
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2); 
+        ctx.fill(); 
+      }); 
+      ctx.globalAlpha=0.08; 
+      ctx.strokeStyle='#a78bfa'; 
+      for(let i=0;i<COUNT;i++){ 
+        for(let j=i+1;j<COUNT;j++){ 
+          const a=particles[i], b=particles[j]; 
+          const dx=a.x-b.x, dy=a.y-b.y; 
+          const d=Math.hypot(dx,dy); 
+          if(d<120){ 
+            ctx.lineWidth=0.8; 
+            ctx.beginPath(); 
+            ctx.moveTo(a.x,a.y); 
+            ctx.lineTo(b.x,b.y); 
+            ctx.stroke(); 
+          } 
+        } 
+      } 
+      requestAnimationFrame(step);
+    } 
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ 
+      step(); 
+    }
+
+    // Subtle blob parallax
+    const blobs = document.querySelectorAll('.blob');
+    window.addEventListener('mousemove', (e)=>{
+      const x = (e.clientX / window.innerWidth - 0.5) * 15;
+      const y = (e.clientY / window.innerHeight - 0.5) * 15;
+      blobs.forEach((b,i)=> b.style.transform = `translate(${x*(i+1)/7}px, ${y*(i+1)/7}px)`);
+    });
+
+    // Magnetic button effects
+    document.querySelectorAll('.btn').forEach(btn=>{
+      btn.addEventListener('mousemove', e=>{
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width/2);
+        const dy = e.clientY - (r.top + r.height/2);
+        btn.style.transform = `translate(${dx*0.02}px, ${dy*0.02}px)`;
+      });
+      btn.addEventListener('mouseleave', ()=> btn.style.transform='translate(0,0)');
+    });
+  </script>
 </body>
 </html>
