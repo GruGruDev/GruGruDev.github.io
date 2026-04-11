@@ -3,270 +3,111 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bug — Cybersecurity & IT Systems</title>
-  <meta name="description" content="Portfolio của Bug — An ninh mạng, Hệ thống IT, DevOps & Automation." />
-  <meta property="og:title" content="Bug — Cybersecurity & IT Systems" />
-  <meta property="og:description" content="Portfolio chuyên nghiệp của Bug — An ninh mạng & IT Systems." />
-  <meta property="og:type" content="website" />
+  <title>Bug — IT Systems & Automation</title>
+  <meta name="description" content="Portfolio của Bug — IT Systems, Automation & Cybersecurity." />
   <meta name="theme-color" content="#0f172a" />
-  <!-- Favicon: lock on gradient -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='22' width='100' height='100' fill='url(%23g)'/%3E%3Ctext x='50%25' y='60%25' text-anchor='middle' font-size='60'%3E%F0%9F%94%90%3C/text%3E%3C/svg%3E" type="image/svg+xml">
-  <!-- Optional file-based icons if you upload them: -->
-  <!-- <link rel="icon" href="/favicon.svg" type="image/svg+xml"> -->
-  <!-- <link rel="apple-touch-icon" href="/apple-touch-icon.png"> -->
+
   <style>
-    :root{
-      --bg:#0b1020; --panel:#101832; --text:#e5e7eb; --muted:#9aa4b2;
-      --brand:#60a5fa; --brand-2:#22d3ee; --accent:#a78bfa; --ok:#34d399;
-      --border:rgba(255,255,255,.08); --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
-      --sans: Inter, ui-sans-serif, system-ui;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    html{scroll-behavior:smooth}
-    body{margin:0;color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;background:var(--bg)}
-    .wrap{max-width:1100px;margin:0 auto;padding:28px}
-    header{position:sticky;top:0;backdrop-filter:saturate(1.2) blur(10px);background:rgba(11,16,32,.85);border-bottom:1px solid var(--border);z-index:50;animation:slideDown .7s ease}
-    nav{display:flex;gap:14px;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:10px 28px}
-    .brand{display:flex;gap:10px;align-items:center;font-weight:700}
-    .brand .logo{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 16px rgba(34,211,238,.25);animation:rotate 8s linear infinite}
-    .links a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid transparent;opacity:0;animation:fadeInUp .7s .2s forwards}
-    .links a:hover{color:var(--text);border-color:var(--border);background:rgba(255,255,255,.05);transform:scale(1.05)}
-    #bg-canvas{position:fixed;inset:0;z-index:-2}
-    .blob{position:fixed;filter:blur(60px);opacity:.4;z-index:-1;animation:float 18s ease-in-out infinite}
-    .blob.a{width:520px;height:520px;left:-120px;top:-120px;background:radial-gradient(closest-side,var(--brand),transparent)}
-    .blob.b{width:420px;height:420px;right:-80px;top:10vh;background:radial-gradient(closest-side,var(--accent),transparent);animation-duration:22s}
-    .blob.c{width:480px;height:480px;left:20vw;bottom:-160px;background:radial-gradient(closest-side,var(--brand-2),transparent);animation-duration:26s}
-    .hero{display:grid;gap:28px;align-items:center;padding:70px 0}
-    .card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;opacity:0;transform:translateY(30px)}
-    .card.visible{opacity:1;transform:translateY(0);transition:all .8s ease}
-    h1{font-size:44px;line-height:1.2;margin:0 0 10px}
-    .grad{background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-    .subtitle{color:var(--muted);max-width:60ch}
-    .badges{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-    .badge{border:1px solid var(--border);padding:6px 10px;border-radius:999px;font:600 13px/1 var(--sans);background:rgba(255,255,255,.06);display:inline-block;opacity:0;animation:pop .5s ease forwards}
-    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-    .btn{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);background:rgba(255,255,255,.05);padding:10px 14px;border-radius:12px;color:var(--text);text-decoration:none;opacity:0;animation:fadeIn .8s ease forwards}
-    .btn:hover{transform:scale(1.06) translateY(-1px)}
-    .section-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;opacity:0;animation:fadeIn .8s ease forwards}
-    .dot{width:9px;height:9px;border-radius:50%;background:var(--brand)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .tile{padding:18px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.04);transform:perspective(800px) rotateX(0) rotateY(0)}
-    .tile:hover{transform:perspective(800px) rotateX(3deg) rotateY(-3deg)}
-    .projects .project{padding:16px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.04)}
-    .project h3{margin:0 0 6px}
-    .project .meta{display:flex;gap:8px;flex-wrap:wrap}
-    footer{color:var(--muted);border-top:1px solid var(--border);margin-top:24px;padding:24px 0;text-align:center}
-    @media (max-width: 900px){.grid{grid-template-columns:1fr}}
-    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-    @keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
-    @keyframes shine{0%{background-position:0%}100%{background-position:200%}}
-    @keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
-    @keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-    @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px)}}
-    #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0;z-index:60}
-    /* Floating scroll-to-top with radial progress */
-    #toTop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--text);opacity:0;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-    #toTop.show{opacity:1;pointer-events:auto}
-    #toTop::before{content:"";position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(var(--brand) 0deg, var(--accent) 0deg, rgba(255,255,255,.08) 0deg)}
-    #toTop > span{position:relative;z-index:2;font-weight:700}
-    .links a.active{color:var(--text);border-color:var(--border);background:rgba(255,255,255,.06)}
-    .tile:hover{box-shadow:0 12px 28px rgba(0,0,0,.25)}
-    /* Light theme overrides */
-    [data-theme="light"]{--bg:#f7fafc;--panel:#ffffff;--text:#0b1020;--muted:#4a5568;--border:rgba(0,0,0,.08)}
-    [data-theme="light"] .badge{background:rgba(0,0,0,.06)}
-    [data-theme="light"] .tile{background:rgba(0,0,0,.04)}
-    [data-theme="light"] .projects .project{background:rgba(0,0,0,.04)}
+    body{margin:0;font-family:Arial;background:#0b1020;color:#e5e7eb}
+    .wrap{max-width:1100px;margin:auto;padding:20px}
+    h1,h2{margin:0 0 10px}
+    .card{background:#101832;padding:20px;border-radius:12px;margin-bottom:20px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .tile{background:#1a2445;padding:15px;border-radius:10px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
   </style>
 </head>
+
 <body>
-  <div id="progress"></div>
-  <canvas id="bg-canvas"></canvas>
-  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
-  <button id="toTop" aria-label="Back to top"><span>↑</span></button>
-  <header>
-    <nav>
-      <div class="brand"><div class="logo">🔐</div><span>Bug · Portfolio</span></div>
-      <div class="links">
-        <button id="themeToggle" class="btn" style="margin-right:8px;opacity:1">🌓 Theme</button>
-        <a href="#about">About</a>
-        <a href="#highlights">Highlights</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="card">
+    <h1>Bug — IT Systems & Automation Engineer</h1>
+    <p>
+      Xây dựng và vận hành hệ thống nội bộ cho doanh nghiệp: từ hạ tầng, bảo mật đến automation.  
+      Chuyên biến quy trình thủ công thành hệ thống tối ưu — giảm chi phí, tăng hiệu suất.
+    </p>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="card">
+    <h2>Core Impact</h2>
+    <div class="grid">
+      <div class="tile">
+        <strong>System Ownership</strong><br/>
+        Tiếp quản & vận hành Skycom từ bên thứ 3
       </div>
-    </nav>
-  </header>
-  <main class="wrap">
-    <section class="hero" id="about">
-      <div class="card visible">
-        <h1>Bug — <span class="grad">Cybersecurity & IT Systems</span></h1>
-        <p class="subtitle">Chuyên An ninh mạng, Quản trị Hệ thống, DevOps & Automation. Xây dựng hạ tầng <strong>an toàn — ổn định — mở rộng</strong>, biến quy trình phức tạp thành trải nghiệm gọn nhẹ.</p>
-        <div class="badges">
-          <span class="badge">Cybersecurity</span>
-          <span class="badge">System Admin</span>
-          <span class="badge">DevOps</span>
-          <span class="badge">Automation</span>
-          <span class="badge">Networking</span>
-        </div>
-        <div class="cta">
-          <a class="btn" href="#projects">🚀 Xem Projects</a>
-          <a class="btn" href="#timeline">🕘 Timeline</a>
-          <a class="btn" href="cv.pdf" download>⬇️ Download CV (PDF)</a>
-        </div>
+      <div class="tile">
+        <strong>Automation</strong><br/>
+        Bot Telegram quản lý kho, GDB, báo cáo
       </div>
-    </section>
-    <section id="highlights" class="card">
-      <div class="section-title"><span class="dot"></span><h2>Highlights</h2></div>
-      <div class="grid">
-        <div class="tile"><strong>3 servers</strong><br/>2 vật lý + 1 VPS, vận hành 24/7, backup đa tầng</div>
-        <div class="tile"><strong>20TB NAS</strong><br/>Phân quyền phòng ban, VPN từ xa</div>
-        <div class="tile"><strong>Automation</strong><br/>Bot báo cáo Telegram chạy systemd</div>
+      <div class="tile">
+        <strong>Efficiency</strong><br/>
+        Tối ưu quy trình nội bộ, giảm thao tác thủ công
       </div>
-    </section>
-    <section id="skills" class="card">
-      <div class="section-title"><span class="dot"></span><h2>Kỹ năng chính</h2></div>
-      <div class="grid">
-        <div class="tile"><h3>Mạng & Bảo mật</h3><p>MikroTik, VLAN, VPN, firewall policies, baseline hardening.</p></div>
-        <div class="tile"><h3>Hệ thống</h3><p>Linux/Windows admin, NAS, backup chiến lược, logging & monitoring.</p></div>
-        <div class="tile"><h3>DevOps & Tự động hoá</h3><p>Docker, CI/CD nhỏ, script vận hành, bot báo cáo.</p></div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="card">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="tile">
+        <strong>System</strong><br/>
+        Linux, Server, NAS, Backup
       </div>
-    </section>
+      <div class="tile">
+        <strong>Automation</strong><br/>
+        Telegram Bot, Workflow
+      </div>
+      <div class="tile">
+        <strong>Network</strong><br/>
+        VPN, Firewall, VLAN
+      </div>
+    </div>
+  </div>
 
-    <section id="timeline" class="card">
-      <div class="section-title"><span class="dot"></span><h2>Timeline Career</h2></div>
-      <ol id="tl" style="list-style:none;padding:0;margin:0;display:grid;gap:12px"></ol>
-    </section>
+  <!-- PROJECTS -->
+  <div class="card">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="tile">
+        <strong>Skycom System</strong><br/>
+        Tiếp quản, fix lỗi, phát triển hệ thống nội bộ
+      </div>
+      <div class="tile">
+        <strong>Telegram Automation</strong><br/>
+        Bot quản lý kho, GDB, báo cáo
+      </div>
+      <div class="tile">
+        <strong>IT Infrastructure</strong><br/>
+        3 servers, NAS 20TB, network nội bộ
+      </div>
+    </div>
+  </div>
 
-    <section id="projects" class="card projects">
-      <div class="section-title"><span class="dot"></span><h2>Projects</h2></div>
-      <div id="projectsGrid" class="grid"></div>
-    </section>
-    <section id="contact" class="card">
-      <div class="section-title"><span class="dot"></span><h2>Liên hệ</h2></div>
-      <p>📧 Email: <a href="mailto:nguyentritai210804@gmail.com">nguyentritai210804@gmail.com</a></p>
-      <p>🐙 GitHub: <a href="https://github.com/GruGruDe" target="_blank" rel="noopener">github.com/GruGruDe</a></p>
-      <p>💼 LinkedIn: <a href="https://www.linkedin.com/in/nguyentritai2108/" target="_blank" rel="noopener">linkedin.com/in/nguyentritai2108</a></p>
-    </section>
-    <footer>
-      © <span id="year"></span> Bug — Cybersecurity & IT Systems. Made with 💙
-    </footer>
-  </main>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const progress = document.getElementById('progress');
-    window.addEventListener('scroll',()=>{
-      const s = document.documentElement.scrollTop;
-      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      progress.style.width = (s/h*100)+'%';
-    });
-    const cards = document.querySelectorAll('.card');
-    const io = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:.2});
-    cards.forEach(c=> io.observe(c));
-    const projectsData = [
-      {title:'Internal Messenger (Prototype)', desc:'Ứng dụng nhắn tin nội bộ, ~70GB/tháng, backup định kỳ.', tags:['Node.js','PostgreSQL','Docker'], link:'#', code:'#'},
-      {title:'Revenue Bot', desc:'Bot báo cáo Telegram chạy systemd, đáng tin cậy.', tags:['Python','Systemd','CI/CD'], link:'#', code:'#'},
-      {title:'NAS for SME', desc:'NAS 20TB, VPN từ xa, phân quyền theo phòng ban.', tags:['Synology','VPN','ACL'], link:'#', code:'#'}
-    ];
-    const grid = document.getElementById('projectsGrid');
-    projectsData.forEach(p=>{
-      const el = document.createElement('article');
-      el.className='project';
-      el.innerHTML=`
-        <h3>${p.title}</h3>
-        <p>${p.desc}</p>
-        <div class="meta">${p.tags.map(t=>`<span class='badge' style='opacity:1'>${t}</span>`).join('')}</div>
-        <div class="cta" style="margin-top:8px">
-          ${p.link && p.link !== '#' ? `<a class='btn' href='${p.link}' target='_blank' rel='noopener' style='opacity:1'>🌐 Live</a>`:''}
-          ${p.code && p.code !== '#' ? `<a class='btn' href='${p.code}' target='_blank' rel='noopener' style='opacity:1'>🧑‍💻 Code</a>`:''}
-        </div>`;
-      grid.appendChild(el);
-    });
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let w,h,particles=[]; const COUNT = 60;
-    function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
-    window.addEventListener('resize',resize); resize();
-    function rand(a,b){return Math.random()*(b-a)+a}
-    for(let i=0;i<COUNT;i++){ particles.push({x:rand(0,w), y:rand(0,h), vx:rand(-.3,.3), vy:rand(-.3,.3), r:rand(0.6,1.8)}); }
-    function step(){ ctx.clearRect(0,0,w,h); ctx.globalAlpha=0.6; ctx.fillStyle='#7dd3fc'; particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }); ctx.globalAlpha=0.08; ctx.strokeStyle='#a78bfa'; for(let i=0;i<COUNT;i++){ for(let j=i+1;j<COUNT;j++){ const a=particles[i], b=particles[j]; const dx=a.x-b.x, dy=a.y-b.y; const d=Math.hypot(dx,dy); if(d<110){ ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } } } requestAnimationFrame(step);} if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ step(); }
-    // ===== Timeline Career (2024 → nay) =====
-    const timeline = [
-      { when: "09/2024 → nay", title: "Website Game (FE/BE)", note: "Auth JWT, bcrypt, ReactJS + Node/Express, MySQL" },
-      { when: "02/2024 → 05/2024", title: "Website Fashion", note: "HTML/CSS/JS, React/Next, Vercel hosting" },
-      { when: "2024 → nay", title: "An ninh mạng", note: "Hạ tầng multi-ISP, baseline, vận hành nội bộ" },
-      { when: "2025", title: "Automation Revenue Bot", note: "Bot Telegram chạy systemd, báo cáo định kỳ" },
-      { when: "2025", title: "NAS 20TB (SME)", note: "VPN từ xa, phân quyền ACL, backup chiến lược" },
-      { when: "Hiện tại", title: "Quản lý 3 servers", note: "2 vật lý + 1 VPS, monitoring & tối ưu" },
-      { when: "2019 → 2024", title: "Dalat College — CNTT (GPA 3.7/4)", note: "Tốt nghiệp & thực hành dự án" }
-    ];
-    const tl = document.getElementById('tl');
-    if(tl){ timeline.forEach((i,idx)=>{ const li = document.createElement('li'); li.style.cssText = "border:1px solid var(--border);border-radius:14px;padding:14px;background:rgba(255,255,255,.04);position:relative;overflow:hidden"; li.innerHTML = `<div style=\"display:flex;gap:12px;align-items:flex-start\"><div style=\"min-width:120px;color:var(--muted);font-weight:600\">${i.when}</div><div><div style=\"font-weight:700\">${i.title}</div><div style=\"opacity:.9\">${i.note}</div></div></div>`; li.style.opacity=0; li.style.transform="translateY(10px)"; setTimeout(()=>{ li.style.transition="all .6s ease"; li.style.opacity=1; li.style.transform="translateY(0)"; }, 80*idx); tl.appendChild(li); }); }
+  <!-- TIMELINE -->
+  <div class="card">
+    <h2>Timeline</h2>
+    <ul>
+      <li>2025 → nay: IT Systems & Automation</li>
+      <li>2025: Skycom System Ownership</li>
+      <li>2025: Telegram Automation Bots</li>
+      <li>2024 → nay: IT Infrastructure</li>
+      <li>2019 → 2024: CNTT</li>
+    </ul>
+  </div>
 
-    // Theme toggle
-    const root = document.documentElement; const saved = localStorage.getItem('theme');
-    if(saved){ root.setAttribute('data-theme', saved); }
-    else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches){ root.setAttribute('data-theme','light'); }
-    const toggleBtn = document.getElementById('themeToggle');
-    if(toggleBtn){ toggleBtn.addEventListener('click',()=>{ const current = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; root.setAttribute('data-theme', current); localStorage.setItem('theme', current); }); }
-    // --- Enhanced UI Effects ---
-    // Active nav + radial progress + back-to-top
-    const sections = ['about','highlights','skills','timeline','projects','contact'];
-    const navLinks = [...document.querySelectorAll('.links a')].filter(a=>a.getAttribute('href').startsWith('#'));
-    const toTop = document.getElementById('toTop');
-    const updateProgress = ()=>{
-      const s = document.documentElement.scrollTop;
-      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const pct = (s/h*100); progress.style.width = pct+'%';
-      const deg = pct*3.6; toTop.style.setProperty('--deg', deg);
-      toTop.style.setProperty('--pct', pct);
-      toTop.style.setProperty('--bg', `conic-gradient(var(--brand) ${deg}deg, rgba(255,255,255,.08) ${deg}deg)`);
-      toTop.style.setProperty('--shadow', pct>2 ? 'show' : '');
-      if(s>200) toTop.classList.add('show'); else toTop.classList.remove('show');
-      toTop.style.setProperty('--deg', deg);
-      toTop.style.setProperty('--pct', pct);
-      toTop.style.setProperty('--bg', `conic-gradient(var(--brand) ${deg}deg, rgba(255,255,255,.08) ${deg}deg)`);
-      toTop.style.background = 'rgba(255,255,255,.06)';
-      toTop.style.setProperty('--progress', pct);
-      toTop.style.setProperty('--angle', deg+'deg');
-      toTop.style.setProperty('--borderCol', 'var(--border)');
-      toTop.style.setProperty('--brand', getComputedStyle(document.documentElement).getPropertyValue('--brand'));
-      toTop.style.setProperty('--accent', getComputedStyle(document.documentElement).getPropertyValue('--accent'));
-      toTop.style.setProperty('--conic', `conic-gradient(var(--brand) ${deg}deg, var(--accent) ${deg}deg)`);
-      toTop.style.setProperty('--bg', `conic-gradient(var(--brand) ${deg}deg, var(--accent) ${deg}deg, rgba(255,255,255,.08) ${deg}deg)`);
-    };
-    window.addEventListener('scroll', updateProgress, {passive:true}); updateProgress();
-    toTop?.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+  <!-- CONTACT -->
+  <div class="card">
+    <h2>Contact</h2>
+    <p>Email: nguyentritai210804@gmail.com</p>
+    <p>GitHub: github.com/GruGruDe</p>
+    <p>LinkedIn: linkedin.com/in/nguyentritai2108</p>
+    <p><strong>Định hướng:</strong> IT System Lead / System Architect</p>
+  </div>
 
-    const so = new IntersectionObserver(ents=>{
-      ents.forEach(e=>{
-        if(e.isIntersecting){
-          const id = '#'+e.target.id;
-          navLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href')===id));
-        }
-      });
-    },{threshold:0.5});
-    sections.forEach(id=>{ const el=document.getElementById(id); if(el) so.observe(el); });
-
-    // Parallax blobs follow cursor (subtle)
-    const blobs = document.querySelectorAll('.blob');
-    window.addEventListener('mousemove', (e)=>{
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      blobs.forEach((b,i)=> b.style.transform = `translate(${x*(i+1)/6}px, ${y*(i+1)/6}px)`);
-    });
-
-    // Magnetic buttons
-    document.querySelectorAll('.btn').forEach(btn=>{
-      btn.addEventListener('mousemove', e=>{
-        const r = btn.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width/2);
-        const dy = e.clientY - (r.top + r.height/2);
-        btn.style.transform = `translate(${dx*0.03}px, ${dy*0.03}px) scale(1.06)`;
-      });
-      btn.addEventListener('mouseleave', ()=> btn.style.transform='translate(0,0)');
-    });
-  </script>
+</div>
 </body>
 </html>
