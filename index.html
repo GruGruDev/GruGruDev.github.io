@@ -112,6 +112,27 @@
   .cap h3{font-size:15px;font-weight:600;margin-bottom:8px}
   .cap p{font-size:13px;color:var(--ink-dim);margin:0}
 
+  /* topology */
+  .topo-grid{display:grid;grid-template-columns:1.3fr .8fr;gap:24px;margin-top:28px;align-items:start}
+  .topo-svg-wrap{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:12px}
+  .topo-svg-wrap svg{width:100%;height:auto;display:block}
+  .topo-link{stroke:var(--line-strong);stroke-width:1.5;fill:none}
+  .topo-link.vpn{stroke:var(--signal-dim);stroke-dasharray:5 4}
+  .topo-node circle{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.5;transition:.15s}
+  .topo-node text{fill:var(--ink-dim);font-family:var(--font-mono);transition:.15s}
+  .topo-node{cursor:pointer;outline:none}
+  .topo-node:hover circle, .topo-node:focus-visible circle, .topo-node.active circle{stroke:var(--signal);fill:color-mix(in srgb, var(--signal) 12%, var(--surface-2))}
+  .topo-node:hover text, .topo-node:focus-visible text, .topo-node.active text{fill:var(--ink)}
+  .topo-cloud{fill:none;stroke:var(--muted);stroke-width:1.5}
+  .topo-hint{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:10px}
+  .topo-panel-body .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+  .topo-panel-body .cap-tag{margin-bottom:0}
+  .topo-panel-body .desc{font-size:13px;color:var(--ink-dim);margin-top:12px;line-height:1.65}
+  .topo-panel-body h3{font-size:15px;font-family:var(--font-display);font-weight:600}
+  @media (max-width:900px){
+    .topo-grid{grid-template-columns:1fr}
+  }
+
   /* responsibilities */
   .resp-groupline{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px}
   .resp-groupline h3{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--ink)}
@@ -179,6 +200,7 @@
     <div class="navlinks">
       <a href="#about" data-en="about" data-vi="hồ sơ">hồ sơ</a>
       <a href="#capabilities" data-en="capabilities" data-vi="năng lực">năng lực</a>
+      <a href="#topology" data-en="topology" data-vi="hạ tầng">hạ tầng</a>
       <a href="#responsibilities" data-en="duties" data-vi="trách nhiệm">trách nhiệm</a>
       <a href="#log" data-en="log" data-vi="nhật ký">nhật ký</a>
       <a href="#contact" data-en="contact" data-vi="liên hệ">liên hệ</a>
@@ -255,6 +277,85 @@
     </div>
   </section>
 
+  <section id="topology">
+    <div class="eyebrow" data-en="what i actually run" data-vi="hạ tầng đang vận hành">hạ tầng đang vận hành</div>
+    <h2 data-en="topology.svg" data-vi="topology.svg">topology.svg</h2>
+    <p class="lede" data-en="Not a mockup — this mirrors the real segmentation across gateway, servers, storage, and VLANs. Click or tab through a node to see what it does and where it's boxed in." data-vi="Không phải sơ đồ minh hoạ — đây phản ánh đúng cách phân đoạn thật giữa gateway, server, storage và các VLAN. Bấm hoặc tab qua từng node để xem nó làm gì và bị giới hạn ở đâu.">Không phải sơ đồ minh hoạ — đây phản ánh đúng cách phân đoạn thật giữa gateway, server, storage và các VLAN. Bấm hoặc tab qua từng node để xem nó làm gì và bị giới hạn ở đâu.</p>
+
+    <div class="topo-grid">
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- links -->
+          <line class="topo-link" x1="95" y1="170" x2="130" y2="170"/>
+          <line class="topo-link" x1="176" y1="170" x2="298" y2="170"/>
+          <line class="topo-link vpn" x1="150" y1="150" x2="498" y2="78" transform="translate(0,0)"/>
+          <line class="topo-link" x1="346" y1="170" x2="498" y2="170"/>
+          <line class="topo-link" x1="346" y1="178" x2="498" y2="266"/>
+          <line class="topo-link" x1="346" y1="162" x2="500" y2="94"/>
+          <line class="topo-link" x1="546" y1="170" x2="716" y2="90"/>
+          <line class="topo-link" x1="546" y1="170" x2="716" y2="170"/>
+          <line class="topo-link" x1="546" y1="170" x2="716" y2="250"/>
+
+          <!-- internet cloud -->
+          <g>
+            <path class="topo-cloud" d="M32 178 a14 14 0 0 1 0-28 a18 18 0 0 1 34-8 a14 14 0 0 1 4 36 z"/>
+            <text x="47" y="212" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--font-mono)">INTERNET</text>
+          </g>
+
+          <!-- nodes -->
+          <g class="topo-node" data-key="firewall" tabindex="0" role="button" aria-label="Firewall / Router">
+            <circle cx="150" cy="170" r="26"/>
+            <text x="150" y="174" text-anchor="middle" font-size="9">FW</text>
+            <text x="150" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)">FIREWALL</text>
+          </g>
+
+          <g class="topo-node" data-key="core" tabindex="0" role="button" aria-label="Core Switch">
+            <circle cx="322" cy="170" r="26"/>
+            <text x="322" y="174" text-anchor="middle" font-size="9">SW</text>
+            <text x="322" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)">CORE SWITCH</text>
+          </g>
+
+          <g class="topo-node" data-key="vps" tabindex="0" role="button" aria-label="VPS Cloud">
+            <circle cx="522" cy="78" r="24"/>
+            <text x="522" y="82" text-anchor="middle" font-size="8.5">VPS</text>
+            <text x="522" y="112" text-anchor="middle" font-size="9.5" fill="var(--muted)">CLOUD</text>
+          </g>
+
+          <g class="topo-node" data-key="onprem" tabindex="0" role="button" aria-label="On-prem server">
+            <circle cx="522" cy="170" r="24"/>
+            <text x="522" y="174" text-anchor="middle" font-size="8.5">SRV</text>
+            <text x="522" y="204" text-anchor="middle" font-size="9.5" fill="var(--muted)">ON-PREM</text>
+          </g>
+
+          <g class="topo-node" data-key="nas" tabindex="0" role="button" aria-label="NAS storage">
+            <circle cx="522" cy="266" r="24"/>
+            <text x="522" y="270" text-anchor="middle" font-size="8.5">NAS</text>
+            <text x="522" y="300" text-anchor="middle" font-size="9.5" fill="var(--muted)">20 TB</text>
+          </g>
+
+          <g class="topo-node" data-key="vlan_sales" tabindex="0" role="button" aria-label="VLAN Sales">
+            <circle cx="740" cy="90" r="19"/>
+            <text x="740" y="94" text-anchor="middle" font-size="8">V1</text>
+          </g>
+          <g class="topo-node" data-key="vlan_office" tabindex="0" role="button" aria-label="VLAN Office">
+            <circle cx="740" cy="170" r="19"/>
+            <text x="740" y="174" text-anchor="middle" font-size="8">V2</text>
+          </g>
+          <g class="topo-node" data-key="vlan_guest" tabindex="0" role="button" aria-label="VLAN Guest">
+            <circle cx="740" cy="250" r="19"/>
+            <text x="740" y="254" text-anchor="middle" font-size="8">V3</text>
+          </g>
+        </svg>
+        <div class="topo-hint" data-en="dashed line = VPN tunnel over the internet" data-vi="đường nét đứt = đường hầm VPN qua internet">đường nét đứt = đường hầm VPN qua internet</div>
+      </div>
+
+      <div class="console">
+        <div class="console-bar"><span></span><span></span><span></span><span class="console-title mono">node.info</span></div>
+        <div class="console-body topo-panel-body" id="topoPanel"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="responsibilities">
     <div class="eyebrow" data-en="responsibility ledger" data-vi="sổ trách nhiệm">sổ trách nhiệm</div>
     <h2 data-en="13 core duties" data-vi="13 trách nhiệm chính">13 trách nhiệm chính</h2>
@@ -324,6 +425,75 @@ const responsibilities = {
   ]
 };
 
+const topoData = {
+  firewall: {
+    t:{vi:"Firewall / Router biên",en:"Edge Firewall / Router"},
+    tags:["MikroTik","VPN GW"],
+    d:{vi:"Định tuyến biên, NAT, chính sách firewall theo tầng, VPN site-to-site cho truy cập từ xa.",en:"Edge routing, NAT, layered firewall policy, site-to-site VPN for remote access."}
+  },
+  core: {
+    t:{vi:"Core Switch",en:"Core Switch"},
+    tags:["VLAN","802.1Q"],
+    d:{vi:"Phân đoạn mạng theo VLAN cho từng phòng ban, cô lập traffic, giảm bề mặt tấn công.",en:"VLAN segmentation per department, traffic isolation, reduced attack surface."}
+  },
+  vps: {
+    t:{vi:"VPS (Cloud)",en:"VPS (Cloud)"},
+    tags:["Nginx","PostgreSQL","Certbot"],
+    d:{vi:"Máy chủ public-facing, SSL tự động gia hạn qua Nginx + certbot, PostgreSQL cho dữ liệu vận hành. Kết nối về mạng nội bộ qua VPN, không lộ trực tiếp.",en:"Public-facing services, auto-renewing SSL via Nginx + certbot, PostgreSQL for operational data. Reaches the internal network only through VPN."}
+  },
+  onprem: {
+    t:{vi:"On-prem — bug-B560M-D2V",en:"On-prem — bug-B560M-D2V"},
+    tags:["Ubuntu","PM2","systemd"],
+    d:{vi:"Node tính toán nội bộ, chạy service qua PM2/systemd, không phơi bày trực tiếp ra internet.",en:"Internal compute node, services run via PM2/systemd, never directly exposed to the internet."}
+  },
+  nas: {
+    t:{vi:"NAS — 20TB",en:"NAS — 20TB"},
+    tags:["RAID","Backup","Isolated"],
+    d:{vi:"Lưu trữ backup nhiều tầng, kiểm tra tính toàn vẹn định kỳ, tách biệt khỏi mạng public.",en:"Tiered backup storage, periodic integrity checks, isolated from the public network."}
+  },
+  vlan_sales: {
+    t:{vi:"VLAN — Kinh doanh",en:"VLAN — Sales"},
+    tags:["ACL"],
+    d:{vi:"Truy cập giới hạn theo ACL, không thấy được các VLAN khác.",en:"Access limited by ACL, cannot see other VLANs."}
+  },
+  vlan_office: {
+    t:{vi:"VLAN — Văn phòng",en:"VLAN — Office"},
+    tags:["ACL"],
+    d:{vi:"Tách biệt khỏi VLAN sản xuất & khách, giảm rủi ro lan truyền sự cố.",en:"Separated from production & guest VLANs, reduces incident spread risk."}
+  },
+  vlan_guest: {
+    t:{vi:"VLAN — Khách",en:"VLAN — Guest"},
+    tags:["Isolated"],
+    d:{vi:"Mạng khách cô lập hoàn toàn, không route vào mạng nội bộ.",en:"Fully isolated guest network, no routing into the internal network."}
+  }
+};
+let topoActive = 'firewall';
+
+function renderTopoPanel(){
+  const n = topoData[topoActive];
+  const panel = document.getElementById('topoPanel');
+  panel.innerHTML = `
+    <h3>${n.t[currentLang]}</h3>
+    <div class="tags">${n.tags.map(tag=>`<span class="cap-tag">${tag}</span>`).join('')}</div>
+    <p class="desc">${n.d[currentLang]}</p>
+  `;
+  document.querySelectorAll('.topo-node').forEach(el=>{
+    el.classList.toggle('active', el.getAttribute('data-key') === topoActive);
+  });
+}
+
+function bindTopoNodes(){
+  document.querySelectorAll('.topo-node').forEach(el=>{
+    const key = el.getAttribute('data-key');
+    el.addEventListener('mouseenter', ()=>{ topoActive = key; renderTopoPanel(); });
+    el.addEventListener('focus', ()=>{ topoActive = key; renderTopoPanel(); });
+    el.addEventListener('click', ()=>{ topoActive = key; renderTopoPanel(); });
+    el.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); topoActive = key; renderTopoPanel(); }
+    });
+  });
+}
+
 const timeline = [
   {when:{vi:"Hiện tại",en:"Present"}, hash:"a1c9f2e", title:{vi:"IT Infrastructure & Security Lead",en:"IT Infrastructure & Security Lead"}, note:{vi:"3 máy chủ, 20TB NAS, 13 trách nhiệm chính, vận hành 24/7",en:"3 servers, 20TB NAS, 13 core duties, 24/7 operations"}},
   {when:{vi:"2025",en:"2025"}, hash:"7d40b81", title:{vi:"Tự động hóa & Phát triển Bot",en:"Automation & Bot Development"}, note:{vi:"Bot Telegram báo cáo doanh thu, nâng cấp hệ thống Skycom",en:"Telegram bot for revenue reporting, Skycom system upgrades"}},
@@ -374,6 +544,7 @@ function updatePageContent(){
   document.getElementById('footerText').textContent = translations[currentLang].footer.replace('{year}', year);
   renderResp();
   renderLog();
+  renderTopoPanel();
 }
 
 document.getElementById('langToggle').addEventListener('click', ()=>{
@@ -392,12 +563,13 @@ document.getElementById('themeToggle').addEventListener('click', ()=>{
   localStorage.setItem('theme', next);
 });
 
+bindTopoNodes();
 updatePageContent();
 
 // scroll progress + active nav + to-top
 const progress = document.getElementById('progress');
 const toTop = document.getElementById('toTop');
-const sections = ['about','capabilities','responsibilities','log','contact'];
+const sections = ['about','capabilities','topology','responsibilities','log','contact'];
 const navLinks = [...document.querySelectorAll('.navlinks a')];
 
 function onScroll(){
