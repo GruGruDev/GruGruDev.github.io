@@ -133,6 +133,24 @@
     .topo-grid{grid-template-columns:1fr}
   }
 
+  /* case studies */
+  .case-card{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:24px 26px;margin-top:20px}
+  .case-head{display:flex;gap:12px;align-items:center;font-family:var(--font-mono);font-size:11px;margin-bottom:14px}
+  .case-head .ticket{color:var(--ink-dim)}
+  .case-head .sev{color:var(--signal);border:1px solid var(--signal-dim);padding:1px 7px;border-radius:4px}
+  .case-head .status{color:var(--secure);display:flex;align-items:center;gap:5px;margin-left:auto}
+  .case-head .status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--secure)}
+  .case-card h3{font-size:17px;margin-bottom:4px}
+  .case-body{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;margin-top:20px}
+  .case-col .case-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--signal);margin-bottom:8px}
+  .case-col p{font-size:13.5px;color:var(--ink-dim);margin:0;line-height:1.65}
+  .case-arrow{color:var(--muted);font-size:16px;align-self:center;font-family:var(--font-mono)}
+  .case-metric{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:12px;color:var(--secure)}
+  @media (max-width:760px){
+    .case-body{grid-template-columns:1fr}
+    .case-arrow{display:none}
+  }
+
   /* responsibilities */
   .resp-groupline{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px}
   .resp-groupline h3{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--ink)}
@@ -201,6 +219,7 @@
       <a href="#about" data-en="about" data-vi="hồ sơ">hồ sơ</a>
       <a href="#capabilities" data-en="capabilities" data-vi="năng lực">năng lực</a>
       <a href="#topology" data-en="topology" data-vi="hạ tầng">hạ tầng</a>
+      <a href="#cases" data-en="cases" data-vi="case study">case study</a>
       <a href="#responsibilities" data-en="duties" data-vi="trách nhiệm">trách nhiệm</a>
       <a href="#log" data-en="log" data-vi="nhật ký">nhật ký</a>
       <a href="#contact" data-en="contact" data-vi="liên hệ">liên hệ</a>
@@ -353,6 +372,64 @@
         <div class="console-bar"><span></span><span></span><span></span><span class="console-title mono">node.info</span></div>
         <div class="console-body topo-panel-body" id="topoPanel"></div>
       </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="eyebrow" data-en="case files" data-vi="hồ sơ vụ việc">hồ sơ vụ việc</div>
+    <h2 data-en="Two problems, not two bullet points" data-vi="Hai vấn đề thật, không phải hai gạch đầu dòng">Hai vấn đề thật, không phải hai gạch đầu dòng</h2>
+    <p class="lede" data-en="Anyone can list 'network hardening' and 'backup management' on a CV. Here's what those actually meant in practice." data-vi="Ai cũng có thể ghi 'hardening mạng' hay 'quản lý backup' lên CV. Đây là những gì hai việc đó thật sự đòi hỏi trong thực tế.">Ai cũng có thể ghi "hardening mạng" hay "quản lý backup" lên CV. Đây là những gì hai việc đó thật sự đòi hỏi trong thực tế.</p>
+
+    <div class="case-card">
+      <div class="case-head">
+        <span class="ticket">SEC-014</span>
+        <span class="sev">SEV-2</span>
+        <span class="status" data-en="resolved" data-vi="đã xử lý">đã xử lý</span>
+      </div>
+      <h3 data-en="Flat network → segmented, auditable infrastructure" data-vi="Mạng phẳng → hạ tầng phân đoạn, có thể audit">Mạng phẳng → hạ tầng phân đoạn, có thể audit</h3>
+      <div class="case-body">
+        <div class="case-col">
+          <div class="case-label" data-en="issue" data-vi="vấn đề">vấn đề</div>
+          <p data-en="All departments, workstations, and servers sat on one flat network. Any machine could reach the NAS or internal servers directly — and there was no log of who accessed what." data-vi="Toàn bộ phòng ban, máy trạm và server dùng chung một dải mạng phẳng. Bất kỳ máy nào cũng ping thẳng được tới NAS hay server nội bộ — và không có log ghi lại ai đã truy cập gì.">Toàn bộ phòng ban, máy trạm và server dùng chung một dải mạng phẳng. Bất kỳ máy nào cũng ping thẳng được tới NAS hay server nội bộ — và không có log ghi lại ai đã truy cập gì.</p>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-col">
+          <div class="case-label" data-en="response" data-vi="xử lý">xử lý</div>
+          <p data-en="Mapped the network by department, deployed VLAN segmentation + ACLs on MikroTik, separated the admin plane from the user plane, moved all remote access to VPN, and wrote firewall policy on least-privilege by default." data-vi="Vẽ lại sơ đồ mạng theo phòng ban, triển khai VLAN + ACL trên MikroTik, tách domain quản trị khỏi domain người dùng, chuyển toàn bộ truy cập từ xa sang VPN, và viết chính sách firewall theo nguyên tắc least-privilege mặc định.">Vẽ lại sơ đồ mạng theo phòng ban, triển khai VLAN + ACL trên MikroTik, tách domain quản trị khỏi domain người dùng, chuyển toàn bộ truy cập từ xa sang VPN, và viết chính sách firewall theo nguyên tắc least-privilege mặc định.</p>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-col">
+          <div class="case-label" data-en="outcome" data-vi="kết quả">kết quả</div>
+          <p data-en="No device reaches the NAS or internal servers unless it's on the right VLAN with the right ACL. 100% of remote access goes through VPN, with a per-session log." data-vi="Không thiết bị nào chạm được vào NAS hay server nội bộ nếu không đúng VLAN + ACL. 100% truy cập từ xa đi qua VPN, có log theo từng phiên.">Không thiết bị nào chạm được vào NAS hay server nội bộ nếu không đúng VLAN + ACL. 100% truy cập từ xa đi qua VPN, có log theo từng phiên.</p>
+        </div>
+      </div>
+      <div class="case-metric" data-en="→ attack surface: one flat network → 4 isolated VLANs" data-vi="→ bề mặt tấn công: một mạng phẳng → 4 VLAN cô lập">→ bề mặt tấn công: một mạng phẳng → 4 VLAN cô lập</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <span class="ticket">OPS-027</span>
+        <span class="sev">SEV-1</span>
+        <span class="status" data-en="resolved" data-vi="đã xử lý">đã xử lý</span>
+      </div>
+      <h3 data-en="Backups existed. Recoverability didn't." data-vi="Backup thì có. Khả năng khôi phục thì không.">Backup thì có. Khả năng khôi phục thì không.</h3>
+      <div class="case-body">
+        <div class="case-col">
+          <div class="case-label" data-en="issue" data-vi="vấn đề">vấn đề</div>
+          <p data-en="Backups ran automatically on schedule, but had never actually been restored. A test restore turned up a corrupted dump file that silently failed the whole run." data-vi="Backup chạy tự động đúng lịch, nhưng chưa từng được restore thử trong thực tế. Một lần test restore phát hiện file dump bị lỗi khiến cả quá trình thất bại âm thầm.">Backup chạy tự động đúng lịch, nhưng chưa từng được restore thử trong thực tế. Một lần test restore phát hiện file dump bị lỗi khiến cả quá trình thất bại âm thầm.</p>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-col">
+          <div class="case-label" data-en="response" data-vi="xử lý">xử lý</div>
+          <p data-en="Built a tiered backup schedule (daily / weekly / monthly), added a checksum integrity check after every run, wrote an alert for silent failures, and scheduled recurring restore drills on an isolated environment." data-vi="Xây lịch backup nhiều tầng (ngày / tuần / tháng), thêm bước kiểm tra checksum sau mỗi lần chạy, viết cảnh báo cho các lỗi âm thầm, và lên lịch diễn tập restore định kỳ trên môi trường tách biệt.">Xây lịch backup nhiều tầng (ngày / tuần / tháng), thêm bước kiểm tra checksum sau mỗi lần chạy, viết cảnh báo cho các lỗi âm thầm, và lên lịch diễn tập restore định kỳ trên môi trường tách biệt.</p>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-col">
+          <div class="case-label" data-en="outcome" data-vi="kết quả">kết quả</div>
+          <p data-en="Backup failures now get caught before they're ever needed for real. Recovery is a tested, logged procedure — not a hope." data-vi="Lỗi backup được phát hiện trước khi cần dùng thật. Restore giờ là một quy trình đã được kiểm chứng và có log — không còn là niềm tin.">Lỗi backup được phát hiện trước khi cần dùng thật. Restore giờ là một quy trình đã được kiểm chứng và có log — không còn là niềm tin.</p>
+        </div>
+      </div>
+      <div class="case-metric" data-en="→ restore drills: never tested → run on a fixed schedule, every result logged" data-vi="→ diễn tập restore: chưa từng test → chạy định kỳ theo lịch, mọi kết quả đều có log">→ diễn tập restore: chưa từng test → chạy định kỳ theo lịch, mọi kết quả đều có log</div>
     </div>
   </section>
 
@@ -569,7 +646,7 @@ updatePageContent();
 // scroll progress + active nav + to-top
 const progress = document.getElementById('progress');
 const toTop = document.getElementById('toTop');
-const sections = ['about','capabilities','topology','responsibilities','log','contact'];
+const sections = ['about','capabilities','topology','cases','responsibilities','log','contact'];
 const navLinks = [...document.querySelectorAll('.navlinks a')];
 
 function onScroll(){
