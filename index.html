@@ -1,670 +1,380 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Bug — Cybersecurity & IT Systems Infrastructure</title>
-<meta name="description" content="IT Infrastructure & Cybersecurity portfolio — network security, systems administration, backup & disaster recovery, automation." />
-<meta name="theme-color" content="#0a0e0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%230a0e0c'/%3E%3Cpath d='M50 20 L78 34 V58 C78 74 66 84 50 90 C34 84 22 74 22 58 V34 Z' fill='none' stroke='%23e8a33d' stroke-width='4'/%3E%3Cpath d='M40 52 L47 59 L62 44' fill='none' stroke='%23e8a33d' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bug — IT Infrastructure &amp; Cybersecurity Engineer</title>
+<meta name="description" content="Portfolio của Bug: network security, quản trị hệ thống Linux/Windows, backup và recovery, automation. Case study theo cấu trúc vấn đề, hướng tiếp cận, triển khai, kết quả.">
+<meta name="theme-color" content="#101311">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bug — IT Infrastructure &amp; Cybersecurity Engineer">
+<meta property="og:description" content="Giữ hệ thống vận hành. Giữ dữ liệu an toàn.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bug","jobTitle":"IT Infrastructure & Cybersecurity Engineer","sameAs":["https://github.com/GruGruDev","https://www.linkedin.com/in/nguyentritai2108/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0e0c;
-    --surface:#101512;
-    --surface-2:#141b17;
-    --ink:#eef1ee;
-    --ink-dim:#aebab3;
-    --muted:#6d7a73;
-    --line:rgba(238,241,238,.10);
-    --line-strong:rgba(238,241,238,.18);
-    --signal:#e8a33d;
-    --signal-dim:#8a642b;
-    --secure:#57a98a;
-    --alert:#c96257;
-    --radius:8px;
-    --font-display:'Space Grotesk', sans-serif;
-    --font-body:'IBM Plex Sans', sans-serif;
-    --font-mono:'IBM Plex Mono', monospace;
-  }
-  [data-theme="light"]{
-    --bg:#f2f1ec;
-    --surface:#ffffff;
-    --surface-2:#e9e7de;
-    --ink:#12160f;
-    --ink-dim:#4a5249;
-    --muted:#7a8377;
-    --line:rgba(18,22,15,.12);
-    --line-strong:rgba(18,22,15,.22);
-    --signal:#a5691a;
-    --signal-dim:#c98d3f;
-    --secure:#2f7a5c;
-    --alert:#a8382d;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:var(--font-body);line-height:1.6;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size:48px 48px;
-    background-position:-1px -1px;
-  }
-  ::selection{background:var(--signal);color:#0a0e0c}
-  a{color:inherit}
-  .mono{font-family:var(--font-mono)}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+:root{--on-amber:#16120a;--amber-h:#ecbb62;--hdr:rgb(16 19 17/.92);--bg:#101311;--surface:#16201a;--surface-2:#1d2b22;--line:#2b382f;--text:#e9e6dc;--body:#c2c8bf;--muted:#a5afa7;--amber:#e0a84a;--lime:#b4c27c;
+--sans:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+--max:1180px;--gutter:clamp(20px,5vw,56px);--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
+h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+::selection{background:var(--amber);color:var(--on-amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:3px}
+:root[data-theme=light]{--bg:#eef1ec;--surface:#e3e9e0;--surface-2:#d7e0d3;--line:#b8c4b6;--text:#151a16;--body:#2d362f;--muted:#566259;--amber:#8a5a00;--amber-h:#6f4800;--lime:#4a5e1a;--on-amber:#fff;--hdr:rgb(238 241 236/.92);color-scheme:light}
+.wrap{width:min(var(--max),100% - 2*var(--gutter));margin-inline:auto}
+.skip{position:absolute;left:var(--gutter);top:-80px;background:var(--amber);color:var(--on-amber);padding:10px 14px;border-radius:6px;z-index:60}
+.skip:focus{top:calc(10px + env(safe-area-inset-top,0px))}
+h1{font-size:clamp(38px,7.6vw,100px);line-height:1.02;letter-spacing:-.04em;font-weight:700;font-variation-settings:"opsz" 96}
+h1 span{display:block;color:var(--muted)}
+h2{font-size:clamp(28px,3.6vw,46px);line-height:1.12;letter-spacing:-.03em;font-weight:600;max-width:22ch}
+h3{font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.sub{color:var(--muted);max-width:58ch;margin-top:16px}
+.mono{font-family:var(--mono)}
 
-  /* header */
-  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;max-width:1140px;margin:0 auto;padding:16px 24px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;letter-spacing:.02em}
-  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 3px color-mix(in srgb, var(--signal) 25%, transparent)}
-  .navlinks{display:flex;gap:4px;align-items:center}
-  .navlinks a{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:5px;transition:.15s;letter-spacing:.01em}
-  .navlinks a:hover{color:var(--ink);background:var(--surface-2)}
-  .navlinks a.active{color:var(--signal)}
-  .iconbtn{font-family:var(--font-mono);font-size:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-dim);padding:7px 11px;border-radius:5px;cursor:pointer;transition:.15s}
-  .iconbtn:hover{color:var(--ink);border-color:var(--signal-dim)}
-  .navgroup{display:flex;gap:8px;align-items:center;margin-left:10px}
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--hdr);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:20px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.03em}
+.brand small{font:400 12px var(--mono);color:var(--muted);margin-left:10px;letter-spacing:0}
+.nav-links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.nav-links a{padding:8px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+.nav-links a[aria-current]{border-color:var(--amber)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;font-size:14px}
+.tools{display:flex;gap:8px}.tb,.menu-btn{background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:14px;min-height:38px}.tb:hover{border-color:var(--amber)}
+.menu-panel{display:none;border-top:1px solid var(--line)}
+.menu-panel a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+@media (max-width:720px){.nav-links{display:none}.menu-btn{display:block}.menu-panel:not([hidden]){display:block}.brand small{display:none}}
 
-  section{padding:64px 0}
-  .eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--signal);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
-  .eyebrow::before{content:'';width:16px;height:1px;background:var(--signal)}
-  h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0;letter-spacing:-.01em}
-  h1{font-size:clamp(34px,5vw,54px);line-height:1.06}
-  h2{font-size:clamp(22px,3vw,28px)}
-  .lede{color:var(--ink-dim);font-size:15.5px;max-width:60ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:6px;font-weight:600;font-size:15px;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--amber)}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}.btn-primary:hover{background:var(--amber-h)}
 
-  /* hero */
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;padding-top:56px}
-  .hero .cursor{display:inline-block;width:10px;height:1.05em;background:var(--signal);margin-left:4px;vertical-align:text-bottom;animation:blink 1s step-end infinite}
-  @keyframes blink{50%{opacity:0}}
-  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-  .btn{font-family:var(--font-mono);font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;border:1px solid var(--line-strong);color:var(--ink);transition:.15s;background:var(--surface)}
-  .btn:hover{border-color:var(--signal);color:var(--signal)}
-  .btn.primary{background:var(--signal);color:#0a0e0c;border-color:var(--signal);font-weight:600}
-  .btn.primary:hover{background:var(--ink);border-color:var(--ink);color:#0a0e0c}
+/* Hero */
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,112px)}
+.hero-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(24px,5vw,80px);align-items:end;margin:clamp(28px,4vw,48px) 0 clamp(48px,7vw,88px)}
+.hero-intro p{color:var(--body);font-size:clamp(17px,1.5vw,19px);max-width:54ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:860px){.hero-intro{grid-template-columns:1fr}}
 
-  /* console panel */
-  .console{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-  .console-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
-  .console-bar span{width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
-  .console-title{margin-left:8px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
-  .console-body{padding:20px;font-family:var(--font-mono);font-size:12.5px}
-  .console-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line)}
-  .console-line:last-child{border-bottom:none}
-  .console-line .k{color:var(--muted)}
-  .console-line .v{color:var(--ink);font-weight:500}
-  .console-line .v.ok{color:var(--secure)}
-  .status-strip{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
-  .status-strip .dot{width:6px;height:6px;border-radius:50%;background:var(--secure);animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+/* System map */
+.fig{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(28px,5vw,72px);align-items:start}
+.figcap{grid-column:1/-1;font:400 13px/1.5 var(--mono);color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.map{width:100%;max-width:480px;height:auto;display:block;overflow:visible;user-select:none}
+.band{cursor:pointer;outline:none}
+.band .bg{fill:var(--surface);stroke:var(--line);transition:fill .25s,stroke .25s}
+.band:hover .bg{stroke:var(--muted)}
+.band[aria-checked=true] .bg{fill:var(--surface-2);stroke:var(--amber)}
+.band:focus-visible .bg{stroke:var(--text);stroke-width:2}
+.bn{fill:var(--text);font:600 17px var(--sans)}.bc{fill:var(--muted);font:400 11px var(--mono)}
+.nd rect{fill:var(--bg);stroke:var(--line);transition:stroke .25s}.nd text{fill:var(--body);font:400 12px var(--mono)}
+.band[aria-checked=true] .nd rect{stroke:var(--lime)}
+.pill rect{fill:none;stroke:var(--line);stroke-dasharray:3 3}.pill text{fill:var(--muted);font:400 11px var(--mono)}
+.link,.restore{color:var(--line);transition:color .25s}.link.on,.restore.on{color:var(--amber)}
+.link path:first-child{stroke:currentColor;stroke-width:1.5;fill:none}.link path:last-child,.restore polygon{fill:currentColor}
+.restore path{stroke:currentColor;stroke-width:1.5;stroke-dasharray:4 3;fill:none}.restore text{fill:currentColor;font:400 10px var(--mono)}
+.details{min-height:300px}
+.detail h3{margin-bottom:14px}.detail p{color:var(--body);max-width:50ch}
+.detail .tools{font:400 13px var(--mono);color:var(--lime);margin-top:16px}
+.detail .ask{margin-top:28px;padding-left:18px;border-left:2px solid var(--amber);color:var(--text);font-size:19px;line-height:1.4;letter-spacing:-.01em}
+@media (max-width:860px){.fig{grid-template-columns:1fr}.details{min-height:0}}
+@media (prefers-reduced-motion:no-preference){
+.band,.pill,.hero h1,.hero-intro{animation:fade .8s var(--ease) both}
+.band{animation-delay:calc(var(--i)*120ms + 350ms)}.hero-intro{animation-delay:.15s}
+@keyframes fade{from{opacity:0}}}
 
-  /* capability tiles */
-  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:28px}
-  .cap{background:var(--surface);padding:22px}
-  .cap-tag{display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--signal);border:1px solid var(--signal-dim);padding:2px 7px;border-radius:4px;margin-bottom:12px}
-  .cap h3{font-size:15px;font-weight:600;margin-bottom:8px}
-  .cap p{font-size:13px;color:var(--ink-dim);margin:0}
+/* Sections */
+.section{padding:clamp(72px,10vw,136px) 0;border-top:1px solid var(--line)}
+.section-head{margin-bottom:clamp(36px,5vw,64px)}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.pr li{padding:28px clamp(0px,3vw,40px) 28px 0;border-bottom:1px solid var(--line)}
+.pr li:nth-child(even){padding:28px 0 28px clamp(0px,3vw,40px)}
+.pr li:nth-child(odd){border-right:1px solid var(--line)}
+.pr p{color:var(--muted);font-size:16px;margin-top:8px;max-width:44ch}
+@media (max-width:720px){.pr{grid-template-columns:1fr}.pr li,.pr li:nth-child(even){padding:24px 0;border-right:0}}
 
-  /* topology */
-  .topo-grid{display:grid;grid-template-columns:1.3fr .8fr;gap:24px;margin-top:28px;align-items:start}
-  .topo-svg-wrap{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:12px}
-  .topo-svg-wrap svg{width:100%;height:auto;display:block}
-  .topo-link{stroke:var(--line-strong);stroke-width:1.5;fill:none}
-  .topo-link.vpn{stroke:var(--signal-dim);stroke-dasharray:5 4}
-  .topo-node circle{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.5;transition:.15s}
-  .topo-node text{fill:var(--ink-dim);font-family:var(--font-mono);transition:.15s}
-  .topo-node{cursor:pointer;outline:none}
-  .topo-node:hover circle, .topo-node:focus-visible circle, .topo-node.active circle{stroke:var(--signal);fill:color-mix(in srgb, var(--signal) 12%, var(--surface-2))}
-  .topo-node:hover text, .topo-node:focus-visible text, .topo-node.active text{fill:var(--ink)}
-  .topo-cloud{fill:none;stroke:var(--muted);stroke-width:1.5}
-  .topo-hint{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:10px}
-  .topo-panel-body .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
-  .topo-panel-body .cap-tag{margin-bottom:0}
-  .topo-panel-body .desc{font-size:13px;color:var(--ink-dim);margin-top:12px;line-height:1.65}
-  .topo-panel-body h3{font-size:15px;font-family:var(--font-display);font-weight:600}
-  @media (max-width:900px){
-    .topo-grid{grid-template-columns:1fr}
-  }
+.dom{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px clamp(20px,4vw,56px);padding:28px 0;border-top:1px solid var(--line)}
+.dom:last-child{border-bottom:1px solid var(--line)}
+.dom .tl{font:400 14px/1.7 var(--mono);color:var(--lime)}
+.dom p:last-child{color:var(--body);font-size:16px;margin-top:8px;max-width:60ch}
+@media (max-width:760px){.dom{grid-template-columns:1fr}}
 
-  /* case studies */
-  .case-card{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:24px 26px;margin-top:20px}
-  .case-head{display:flex;gap:12px;align-items:center;font-family:var(--font-mono);font-size:11px;margin-bottom:14px}
-  .case-head .ticket{color:var(--ink-dim)}
-  .case-head .sev{color:var(--signal);border:1px solid var(--signal-dim);padding:1px 7px;border-radius:4px}
-  .case-head .status{color:var(--secure);display:flex;align-items:center;gap:5px;margin-left:auto}
-  .case-head .status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--secure)}
-  .case-card h3{font-size:17px;margin-bottom:4px}
-  .case-body{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;margin-top:20px}
-  .case-col .case-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--signal);margin-bottom:8px}
-  .case-col p{font-size:13.5px;color:var(--ink-dim);margin:0;line-height:1.65}
-  .case-arrow{color:var(--muted);font-size:16px;align-self:center;font-family:var(--font-mono)}
-  .case-metric{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:12px;color:var(--secure)}
-  @media (max-width:760px){
-    .case-body{grid-template-columns:1fr}
-    .case-arrow{display:none}
-  }
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(24px,5vw,64px);padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line)}
+.case:last-child{border-bottom:1px solid var(--line)}
+.kind{font:400 13px var(--mono);color:var(--lime);margin:10px 0 24px}
+.dia{width:100%;max-width:420px;height:auto;display:block}
+.dia text{font:400 11px var(--sans);fill:var(--body)}.dia .rl{font:400 11px var(--mono);fill:var(--muted)}.dia .ac{fill:var(--amber);font:400 10px var(--mono)}
+.dia rect{fill:var(--bg);stroke:var(--line)}.dia .good rect{fill:var(--surface-2);stroke:var(--lime)}.dia .arr{fill:var(--muted)}.dia .ln{stroke:var(--line);stroke-width:1.5;fill:none}.dia .ln.am{stroke:var(--amber);stroke-dasharray:4 3}.dcap{font:400 12px/1.5 var(--mono);color:var(--muted);margin:28px 0 8px;max-width:46ch}
+.blk{padding:18px 20px;border-radius:8px}
+.problem{border:1px dashed var(--line);margin-bottom:12px}
+.solution{background:var(--surface);display:grid;gap:18px}
+dt{color:var(--amber);font-weight:600;font-size:15px;margin-bottom:4px}
+dd{color:var(--body);font-size:16px;max-width:60ch}
+.solution .out{padding-top:18px;border-top:1px solid var(--line)}.out dd{color:var(--text)}
+@media (max-width:860px){.case{grid-template-columns:1fr}}
 
-  /* responsibilities */
-  .resp-groupline{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px}
-  .resp-groupline h3{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--ink)}
-  .resp-groupline .count{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
-  .resp-groupline .rail{flex:1;height:1px;background:var(--line)}
-  .resp-row{display:grid;grid-template-columns:2px 1fr auto;gap:18px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:start}
-  .resp-row .rail-bar{align-self:stretch;border-radius:2px}
-  .resp-row.spec .rail-bar{background:var(--signal)}
-  .resp-row.supp .rail-bar{background:var(--ink-dim)}
-  .resp-row.bi .rail-bar{background:var(--secure)}
-  .resp-main .title{font-weight:600;font-size:14.5px}
-  .resp-main .desc{font-size:13px;color:var(--ink-dim);margin-top:3px}
-  .resp-main .flag{font-family:var(--font-mono);font-size:11.5px;margin-top:8px;display:flex;gap:6px;align-items:flex-start}
-  .flag.warn{color:var(--alert)}
-  .flag.win{color:var(--secure)}
-  .resp-freq{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap;text-align:right;padding-top:2px}
+.ledger li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.ledger li:last-child{border-bottom:1px solid var(--line)}
+.ledger time{font:400 14px/1.9 var(--mono);color:var(--muted)}
+.ledger p{color:var(--body);font-size:16px;margin-top:6px;max-width:58ch}
+@media (max-width:600px){.ledger li{grid-template-columns:1fr}}
 
-  /* timeline / log */
-  .log{position:relative;padding-left:26px;margin-top:28px}
-  .log::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
-  .log-entry{position:relative;padding-bottom:28px}
-  .log-entry:last-child{padding-bottom:0}
-  .log-entry::before{content:'';position:absolute;left:-26px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--signal)}
-  .log-when{font-family:var(--font-mono);font-size:11.5px;color:var(--signal);margin-bottom:4px}
-  .log-title{font-weight:600;font-size:15px}
-  .log-note{font-size:13px;color:var(--ink-dim);margin-top:4px;max-width:60ch}
-
-  /* contact */
-  .contact-panel{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:28px;margin-top:24px}
-  .contact-line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:13.5px}
-  .contact-line:last-child{border-bottom:none}
-  .contact-line .prompt{color:var(--signal)}
-  .contact-line a{text-decoration:none;color:var(--ink);transition:.15s}
-  .contact-line a:hover{color:var(--signal)}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11.5px}
-
-  #toTop{position:fixed;right:20px;bottom:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;cursor:pointer;font-family:var(--font-mono)}
-  #toTop.show{opacity:1;pointer-events:auto}
-  #toTop:hover{border-color:var(--signal);color:var(--signal)}
-  #progress{position:fixed;top:0;left:0;height:2px;background:var(--signal);width:0;z-index:60}
-
-  @media (max-width:900px){
-    .hero-grid{grid-template-columns:1fr}
-    .cap-grid{grid-template-columns:repeat(2,1fr)}
-    .navlinks{display:none}
-  }
-  @media (max-width:560px){
-    .cap-grid{grid-template-columns:1fr}
-    .resp-row{grid-template-columns:2px 1fr;}
-    .resp-freq{text-align:left;grid-column:2}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .hero .cursor, .status-strip .dot{animation:none}
-  }
+.contact h2{font-size:clamp(36px,7vw,92px);line-height:1.02;letter-spacing:-.04em;max-width:14ch}
+.contact .sub{font-size:19px}
+.mail{display:inline-block;margin-top:40px;font-size:clamp(20px,3.4vw,40px);font-weight:600;letter-spacing:-.02em;border-bottom:2px solid var(--amber);padding-bottom:4px;overflow-wrap:anywhere;transition:color .2s}
+.mail:hover{color:var(--amber)}
+.links{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.links a{display:flex;flex-direction:column;transition:color .2s}.links a:hover{color:var(--amber)}
+.links span{font:400 13px var(--mono);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
 </style>
 </head>
 <body>
-<div id="progress"></div>
-<button id="toTop" aria-label="Back to top">↑</button>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site-header"><div class="wrap">
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Bug — về đầu trang">Bug<small>IT Infrastructure &amp; Security</small></a>
+    <nav class="nav-links" aria-label="Điều hướng chính"><a href="#nang-luc">Năng lực</a><a href="#du-an">Dự án</a><a href="#hanh-trinh">Hành trình</a><a href="#lien-he">Liên hệ</a></nav>
+    <div class="tools"><button class="tb" id="lang" type="button">EN</button><button class="tb" id="theme" type="button">Sáng</button><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button></div>
+  </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Điều hướng di động" hidden><a href="#nang-luc">Năng lực</a><a href="#du-an">Dự án</a><a href="#hanh-trinh">Hành trình</a><a href="#lien-he">Liên hệ</a></nav>
+</div></header>
 
-<header>
-  <nav>
-    <div class="brand"><span class="dot"></span><span>root@bug</span><span style="color:var(--muted)">:~$</span></div>
-    <div class="navlinks">
-      <a href="#about" data-en="about" data-vi="hồ sơ">hồ sơ</a>
-      <a href="#capabilities" data-en="capabilities" data-vi="năng lực">năng lực</a>
-      <a href="#topology" data-en="topology" data-vi="hạ tầng">hạ tầng</a>
-      <a href="#cases" data-en="cases" data-vi="case study">case study</a>
-      <a href="#responsibilities" data-en="duties" data-vi="trách nhiệm">trách nhiệm</a>
-      <a href="#log" data-en="log" data-vi="nhật ký">nhật ký</a>
-      <a href="#contact" data-en="contact" data-vi="liên hệ">liên hệ</a>
+<main id="main">
+<section class="wrap hero" id="top" aria-labelledby="hero-title">
+  <h1 id="hero-title">Giữ hệ thống vận hành.<span>Giữ dữ liệu an toàn.</span></h1>
+  <div class="hero-intro">
+    <p>Tôi xây dựng, vận hành và bảo vệ hạ tầng IT: network, server Linux/Windows, backup, hardening và automation. Trọng tâm là hệ thống ổn định, quyền truy cập có kiểm soát và khả năng phục hồi khi sự cố xảy ra.</p>
+    <div class="actions" style="margin-top:0"><a class="btn btn-primary" href="#du-an">Xem dự án</a><a class="btn" href="#lien-he">Liên hệ</a><a class="btn" href="cv.pdf" download>Tải CV</a></div>
+  </div>
+
+  <figure class="fig">
+    <figcaption class="figcap">Hình 1. Hạ tầng theo lớp. Chọn một lớp để xem tôi làm gì ở đó. Sơ đồ khái niệm, không phải topology của hệ thống thật.</figcaption>
+    <svg class="map" viewBox="0 0 456 470" role="radiogroup" aria-label="Các lớp hạ tầng: Edge, Core, Compute, Data">
+      <g class="pill" aria-hidden="true"><rect x="160" y="0" width="100" height="22" rx="11"/><text x="210" y="15" text-anchor="middle">Bên ngoài</text></g>
+      <g class="link" data-l="edge-core" aria-hidden="true"><path d="M210 22V30"/><path d="M205 29h10l-5 7z"/></g>
+      <g class="link" data-l="edge-core" aria-hidden="true"><path d="M210 128V142"/><path d="M205 141h10l-5 7z"/></g>
+      <g class="link" data-l="core-compute" aria-hidden="true"><path d="M210 240V254"/><path d="M205 253h10l-5 7z"/></g>
+      <g class="link" data-l="compute-data" aria-hidden="true"><path d="M210 352V366"/><path d="M205 365h10l-5 7z"/></g>
+      <g class="restore" aria-hidden="true"><path d="M420 418H432V306H427"/><polygon points="420,306 427,302 427,310"/><text transform="translate(447 362) rotate(-90)" text-anchor="middle">restore test</text></g>
+
+      <g class="band" id="edge" style="--i:0" role="radio" aria-checked="true" aria-label="Edge: Gateway, Firewall, VPN" transform="translate(0,36)"><rect class="bg" width="420" height="92" rx="6"/><text class="bn" x="14" y="28">Edge</text><text class="bc" x="406" y="27" text-anchor="end">ranh giới</text>
+        <g class="nd"><rect x="14" y="44" width="124" height="34" rx="4"/><text x="76" y="65" text-anchor="middle">Gateway</text></g><g class="nd"><rect x="148" y="44" width="124" height="34" rx="4"/><text x="210" y="65" text-anchor="middle">Firewall</text></g><g class="nd"><rect x="282" y="44" width="124" height="34" rx="4"/><text x="344" y="65" text-anchor="middle">VPN</text></g></g>
+      <g class="band" id="core" style="--i:1" role="radio" aria-checked="false" aria-label="Core: Switching, VLAN, ACL" transform="translate(0,148)"><rect class="bg" width="420" height="92" rx="6"/><text class="bn" x="14" y="28">Core</text><text class="bc" x="406" y="27" text-anchor="end">phân đoạn</text>
+        <g class="nd"><rect x="14" y="44" width="124" height="34" rx="4"/><text x="76" y="65" text-anchor="middle">Switching</text></g><g class="nd"><rect x="148" y="44" width="124" height="34" rx="4"/><text x="210" y="65" text-anchor="middle">VLAN</text></g><g class="nd"><rect x="282" y="44" width="124" height="34" rx="4"/><text x="344" y="65" text-anchor="middle">ACL</text></g></g>
+      <g class="band" id="compute" style="--i:2" role="radio" aria-checked="false" aria-label="Compute: Server, VPS, Services" transform="translate(0,260)"><rect class="bg" width="420" height="92" rx="6"/><text class="bn" x="14" y="28">Compute</text><text class="bc" x="406" y="27" text-anchor="end">dịch vụ</text>
+        <g class="nd"><rect x="14" y="44" width="124" height="34" rx="4"/><text x="76" y="65" text-anchor="middle">Server</text></g><g class="nd"><rect x="148" y="44" width="124" height="34" rx="4"/><text x="210" y="65" text-anchor="middle">VPS</text></g><g class="nd"><rect x="282" y="44" width="124" height="34" rx="4"/><text x="344" y="65" text-anchor="middle">Services</text></g></g>
+      <g class="band" id="data" style="--i:3" role="radio" aria-checked="false" aria-label="Data: Storage, Backup, Recovery" transform="translate(0,372)"><rect class="bg" width="420" height="92" rx="6"/><text class="bn" x="14" y="28">Data</text><text class="bc" x="406" y="27" text-anchor="end">phục hồi</text>
+        <g class="nd"><rect x="14" y="44" width="124" height="34" rx="4"/><text x="76" y="65" text-anchor="middle">Storage</text></g><g class="nd"><rect x="148" y="44" width="124" height="34" rx="4"/><text x="210" y="65" text-anchor="middle">Backup</text></g><g class="nd"><rect x="282" y="44" width="124" height="34" rx="4"/><text x="344" y="65" text-anchor="middle">Recovery</text></g></g>
+    </svg>
+    <div class="details" aria-live="polite">
+      <div class="detail" id="d-edge"><h3>Edge</h3><p>Nơi traffic từ bên ngoài đi vào hệ thống. Tôi làm việc với routing trên MikroTik, firewall policy và VPN cho truy cập từ xa.</p><p class="tools">MikroTik, Firewall, VPN</p><p class="ask">Đường vào nào thực sự cần mở, và ai cần dùng nó?</p></div>
+      <div class="detail" id="d-core" hidden><h3>Core</h3><p>Phân đoạn mạng theo chức năng bằng VLAN, dùng ACL và firewall rule để giới hạn truy cập ngang giữa các nhóm, đồng thời giới hạn đường truy cập quản trị.</p><p class="tools">VLAN, ACL, Firewall rule</p><p class="ask">Nhóm nào thật sự cần nói chuyện với nhóm nào?</p></div>
+      <div class="detail" id="d-compute" hidden><h3>Compute</h3><p>Quản trị Linux và Windows, VPS, triển khai dịch vụ chạy dưới systemd và quản lý vòng đời tài khoản.</p><p class="tools">Linux, Windows, VPS, systemd</p><p class="ask">Ai có tài khoản, dịch vụ nào đang chạy, và dưới quyền nào?</p></div>
+      <div class="detail" id="d-data" hidden><h3>Data</h3><p>Thiết kế backup nhiều tầng, kiểm tra integrity và thực hiện restore test để biết dữ liệu khôi phục được trước khi sự cố xảy ra. Đường nét đứt trên sơ đồ là luồng khôi phục thử.</p><p class="tools">Integrity check, Restore test</p><p class="ask">Nếu mất hệ thống hôm nay, tôi đã thử khôi phục chưa?</p></div>
     </div>
-    <div class="navgroup">
-      <button id="langToggle" class="iconbtn">VI/EN</button>
-      <button id="themeToggle" class="iconbtn">☾/☀</button>
-    </div>
-  </nav>
-</header>
+  </figure>
+</section>
 
-<main class="wrap">
-  <section id="about">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow" data-en="it infrastructure & cybersecurity" data-vi="hạ tầng it & an ninh mạng">hạ tầng it & an ninh mạng</div>
-        <h1 data-en="Keep systems running.<br>Keep data safe." data-vi="Giữ hệ thống vận hành.<br>Giữ dữ liệu an toàn.">Giữ hệ thống vận hành.<br>Giữ dữ liệu an toàn.<span class="cursor"></span></h1>
-        <p class="lede" data-en="I administer the network, servers, and backup systems this business runs on — hardening access, closing gaps before they're found, and keeping recovery paths ready for the day something breaks." data-vi="Tôi quản trị hạ tầng mạng, máy chủ và hệ thống backup mà doanh nghiệp vận hành trên đó — siết chặt quyền truy cập, vá lỗ hổng trước khi bị khai thác, và luôn giữ sẵn phương án khôi phục cho ngày sự cố xảy ra.">Tôi quản trị hạ tầng mạng, máy chủ và hệ thống backup mà doanh nghiệp vận hành trên đó — siết chặt quyền truy cập, vá lỗ hổng trước khi bị khai thác, và luôn giữ sẵn phương án khôi phục cho ngày sự cố xảy ra.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="#responsibilities" data-en="View duties" data-vi="Xem trách nhiệm">Xem trách nhiệm</a>
-          <a class="btn" href="#log" data-en="Career log" data-vi="Nhật ký sự nghiệp">Nhật ký sự nghiệp</a>
-          <a class="btn" href="cv.pdf" download data-en="Download CV ↓" data-vi="Tải CV ↓">Tải CV ↓</a>
-        </div>
+<section class="section" aria-labelledby="h-pr"><div class="wrap">
+  <div class="section-head"><h2 id="h-pr">Cách tôi vận hành</h2><p class="sub">Bốn nguyên tắc tôi áp dụng khi nhận một hệ thống, và cũng là cách tôi viết các case study bên dưới.</p></div>
+  <ul class="pr">
+    <li><h3>Backup chỉ có giá trị khi khôi phục được.</h3><p>Mỗi bản backup cần được kiểm chứng bằng restore test.</p></li>
+    <li><h3>Quyền tối thiểu, đường quản trị bị giới hạn.</h3><p>Truy cập được cấp theo chức năng, và rà soát quyền truy cập là một phần công việc của tôi.</p></li>
+    <li><h3>Sự cố phải nhìn thấy được.</h3><p>Theo dõi lỗi của job backup; báo cáo tự động qua Telegram bot.</p></li>
+    <li><h3>Quy trình phải đọc được bởi người khác.</h3><p>Tài liệu hóa và chuẩn hóa quy trình để người khác có thể tiếp quản.</p></li>
+  </ul>
+</div></section>
+
+<section class="section" id="nang-luc" aria-labelledby="h-cap"><div class="wrap">
+  <!-- CONFIRM: mức độ thực hành của DR planning, vulnerability tracking, security baseline. Mục nào đang học thì nên chuyển nhãn hoặc bỏ để tránh bị hỏi sâu. -->
+  <div class="section-head"><h2 id="h-cap">Bản đồ năng lực</h2><p class="sub">Năm lĩnh vực tôi trực tiếp triển khai và vận hành, kèm công cụ đi cùng.</p></div>
+  <div>
+    <article class="dom"><h3>Network &amp; Security</h3><div><p class="tl">MikroTik, VLAN, VPN, Firewall, ACL</p><p>Phân đoạn mạng, truy cập từ xa có kiểm soát, firewall policy và xử lý sự cố mạng. Security baseline, rà soát quyền truy cập, theo dõi lỗ hổng và least privilege.</p></div></article>
+    <article class="dom"><h3>Infrastructure &amp; Systems</h3><div><p class="tl">Linux, Windows, VPS, systemd</p><p>Quản trị server, triển khai dịch vụ và quản lý vòng đời tài khoản.</p></div></article>
+    <article class="dom"><h3>Backup &amp; Recovery</h3><div><p class="tl">Integrity check, Restore test, DR planning</p><p>Chiến lược backup nhiều tầng, kiểm tra toàn vẹn, khôi phục thử và lập kế hoạch phục hồi sau thảm họa.</p></div></article>
+    <article class="dom"><h3>Automation</h3><div><p class="tl">Telegram bot, Scripts, Workflow automation</p><p>Báo cáo tự động, công cụ nội bộ và tích hợp giúp giảm việc lặp lại trong vận hành.</p></div></article>
+    <article class="dom"><h3>IT Operations</h3><div><p class="tl">Asset inventory, Endpoint support, Documentation</p><p>Troubleshooting, hỗ trợ endpoint, quản lý tài sản và chuẩn hóa quy trình.</p></div></article>
+  </div>
+</div></section>
+
+<section class="section" id="du-an" aria-labelledby="h-cases"><div class="wrap">
+  <div class="section-head"><h2 id="h-cases">Từ vấn đề đến kết quả</h2><p class="sub">Các dự án triển khai dịch vụ và vận hành IT được khái quát hóa để bảo vệ thông tin nội bộ. Chỉ nêu công nghệ và phạm vi có thể công khai; không đưa số liệu chưa kiểm chứng.</p></div>
+  <!-- Case studies are generalized: no internal domains, IPs, credentials, or company-specific topology. -->
+  <article class="case">
+    <header><h3>Từ quản lý tài sản rời rạc đến inventory tập trung</h3><p class="kind">IT Operations · Asset management</p>
+      <svg class="dia" viewBox="0 0 360 124" role="img" aria-label="Sơ đồ triển khai Snipe-IT trên Linux với web server và database.">
+        <g class="good"><rect x="8" y="12" width="100" height="34" rx="4"/><text x="58" y="33" text-anchor="middle">IT / User</text><rect x="130" y="12" width="100" height="34" rx="4"/><text x="180" y="33" text-anchor="middle">Nginx</text><rect x="252" y="12" width="100" height="34" rx="4"/><text x="302" y="33" text-anchor="middle">Snipe-IT</text></g>
+        <path class="ln" d="M108 29H130M230 29H252M302 46V78H180V94"/>
+        <rect x="112" y="94" width="136" height="26" rx="4"/><text x="180" y="111" text-anchor="middle">MariaDB</text>
+      </svg>
+      <p class="dcap">Sơ đồ triển khai khái niệm, đã lược bỏ domain và thông tin hạ tầng nội bộ.</p>
+    </header>
+    <dl>
+      <div class="blk problem"><dt>Vấn đề</dt><dd>Thông tin thiết bị IT cần được tập trung để hỗ trợ kiểm kê, bàn giao và tra cứu thay vì phụ thuộc vào các bảng theo dõi rời rạc.</dd></div>
+      <div class="blk solution">
+        <div><dt>Hướng tiếp cận</dt><dd>Dùng Snipe-IT làm nền tảng inventory; triển khai thành web service trên Linux và tách các thành phần ứng dụng, web server, database.</dd></div>
+        <div><dt>Triển khai thực tế</dt><dd>Thiết lập Snipe-IT trên Ubuntu, cấu hình Nginx làm web server và MariaDB làm database. Sau khi triển khai, rà soát truy cập ứng dụng và chuẩn bị dữ liệu tài sản theo quy trình kiểm kê/bàn giao.</dd></div>
+        <div class="out"><dt>Kết quả / giá trị</dt><dd>Có nền tảng inventory tập trung phục vụ quản lý thiết bị. Không công bố số lượng tài sản hoặc mức độ hoàn tất nếu chưa được xác nhận.</dd></div>
       </div>
+    </dl>
+  </article>
 
-      <div class="console">
-        <div class="console-bar"><span></span><span></span><span></span><span class="console-title mono">status.sh</span></div>
-        <div class="console-body">
-          <div class="console-line"><span class="k" data-en="nodes managed" data-vi="thiết bị quản lý">thiết bị quản lý</span><span class="v">2 physical + 1 VPS</span></div>
-          <div class="console-line"><span class="k" data-en="storage / backup" data-vi="lưu trữ / backup">lưu trữ / backup</span><span class="v">20 TB NAS</span></div>
-          <div class="console-line"><span class="k" data-en="core duties" data-vi="trách nhiệm chính">trách nhiệm chính</span><span class="v">13</span></div>
-          <div class="console-line"><span class="k" data-en="coverage" data-vi="mức độ vận hành">mức độ vận hành</span><span class="v ok">24 / 7</span></div>
-          <div class="console-line"><span class="k" data-en="access model" data-vi="mô hình truy cập">mô hình truy cập</span><span class="v">VLAN + ACL + VPN</span></div>
-          <div class="status-strip"><span class="dot"></span><span data-en="systems nominal — last check just now" data-vi="hệ thống ổn định — kiểm tra gần nhất: vừa xong">hệ thống ổn định — kiểm tra gần nhất: vừa xong</span></div>
-        </div>
+  <article class="case">
+    <header><h3>Triển khai object storage bằng MinIO</h3><p class="kind">Linux · Docker · Storage</p>
+      <svg class="dia" viewBox="0 0 360 124" role="img" aria-label="MinIO object storage chạy trong Docker, được truy cập qua các endpoint dịch vụ.">
+        <g class="good"><rect x="10" y="12" width="100" height="34" rx="4"/><text x="60" y="33" text-anchor="middle">Client</text><rect x="130" y="12" width="100" height="34" rx="4"/><text x="180" y="33" text-anchor="middle">Docker</text><rect x="250" y="12" width="100" height="34" rx="4"/><text x="300" y="33" text-anchor="middle">MinIO</text></g>
+        <path class="ln" d="M110 29H130M230 29H250M300 46V78H180V94"/>
+        <rect x="112" y="94" width="136" height="26" rx="4"/><text x="180" y="111" text-anchor="middle">Object storage</text>
+      </svg>
+      <p class="dcap">Mô hình service containerized; endpoint và cấu hình thực tế không được hiển thị.</p>
+    </header>
+    <dl>
+      <div class="blk problem"><dt>Vấn đề</dt><dd>Cần triển khai một dịch vụ lưu trữ object riêng, có giao diện quản trị và endpoint phục vụ tích hợp.</dd></div>
+      <div class="blk solution">
+        <div><dt>Hướng tiếp cận</dt><dd>Đóng gói MinIO bằng Docker để đơn giản hóa việc triển khai và quản lý vòng đời service.</dd></div>
+        <div><dt>Triển khai thực tế</dt><dd>Thiết lập MinIO trong container, cấu hình các endpoint dịch vụ và console quản trị trên môi trường server. Phần domain, port mapping và cấu hình truy cập được lược bỏ khỏi portfolio.</dd></div>
+        <div class="out"><dt>Kết quả / giá trị</dt><dd>Hình thành dịch vụ object storage có thể quản lý và tích hợp theo nhu cầu. Không đưa thông tin bucket, credentials, hostname hoặc dữ liệu lưu trữ lên portfolio.</dd></div>
       </div>
-    </div>
-  </section>
+    </dl>
+  </article>
 
-  <section id="capabilities">
-    <div class="eyebrow" data-en="capability map" data-vi="bản đồ năng lực">bản đồ năng lực</div>
-    <h2 data-en="What I actually own" data-vi="Những gì tôi trực tiếp phụ trách">Những gì tôi trực tiếp phụ trách</h2>
-    <div class="cap-grid">
-      <div class="cap">
-        <span class="cap-tag">NET</span>
-        <h3 data-en="Network & Security" data-vi="Mạng & Bảo mật">Mạng & Bảo mật</h3>
-        <p data-en="MikroTik routing, VLAN segmentation, VPN remote access, firewall policy, baseline hardening." data-vi="MikroTik routing, phân đoạn VLAN, VPN truy cập từ xa, chính sách firewall, hardening baseline.">MikroTik routing, phân đoạn VLAN, VPN truy cập từ xa, chính sách firewall, hardening baseline.</p>
+  <article class="case">
+    <header><h3>Chuẩn bị hạ tầng tổng đài IP cho CSKH</h3><p class="kind">Linux · VoIP · Asterisk</p>
+      <svg class="dia" viewBox="0 0 360 124" role="img" aria-label="Mô hình khái niệm tổng đài IP: nhân viên, Asterisk và các endpoint thoại.">
+        <g class="good"><rect x="8" y="12" width="100" height="34" rx="4"/><text x="58" y="33" text-anchor="middle">Agent</text><rect x="130" y="12" width="100" height="34" rx="4"/><text x="180" y="33" text-anchor="middle">Asterisk</text><rect x="252" y="12" width="100" height="34" rx="4"/><text x="302" y="33" text-anchor="middle">VoIP endpoint</text></g>
+        <path class="ln" d="M108 29H130M230 29H252"/>
+        <text class="rl" x="180" y="78" text-anchor="middle">PBX / Call routing</text>
+        <path class="ln am" d="M180 46V88"/>
+      </svg>
+      <p class="dcap">Sơ đồ logic khái quát, không mô tả cấu hình tổng đài thực tế.</p>
+    </header>
+    <dl>
+      <div class="blk problem"><dt>Vấn đề</dt><dd>Nhu cầu tích hợp hạ tầng gọi điện phục vụ quy trình chăm sóc khách hàng.</dd></div>
+      <div class="blk solution">
+        <div><dt>Hướng tiếp cận</dt><dd>Sử dụng Asterisk làm nền tảng PBX, tập trung vào triển khai dịch vụ và chuẩn bị cấu hình call flow.</dd></div>
+        <div><dt>Triển khai thực tế</dt><dd>Thiết lập môi trường Asterisk server và tiếp cận các thành phần nền tảng của hệ thống VoIP: PBX, endpoint và định tuyến cuộc gọi. Không đưa SIP credential, số điện thoại, IP hay cấu hình trunk lên trang.</dd></div>
+        <div class="out"><dt>Giá trị</dt><dd>Đặt nền tảng kỹ thuật cho hướng tích hợp call-center/CSKH; không tuyên bố số lượng cuộc gọi, uptime hoặc trạng thái production khi chưa có số liệu xác minh.</dd></div>
       </div>
-      <div class="cap">
-        <span class="cap-tag">BAK</span>
-        <h3 data-en="Backup & Recovery" data-vi="Backup & Phục hồi">Backup & Phục hồi</h3>
-        <p data-en="20TB NAS, tiered backup schedule, disaster recovery drills, periodic integrity checks." data-vi="20TB NAS, lịch backup nhiều tầng, kịch bản khôi phục thảm hoạ, kiểm tra tính toàn vẹn định kỳ.">20TB NAS, lịch backup nhiều tầng, kịch bản khôi phục thảm hoạ, kiểm tra tính toàn vẹn định kỳ.</p>
-      </div>
-      <div class="cap">
-        <span class="cap-tag">OPS</span>
-        <h3 data-en="Systems Operations" data-vi="Vận hành Hệ thống">Vận hành Hệ thống</h3>
-        <p data-en="Linux/Windows administration, account lifecycle, asset tracking, real-time monitoring." data-vi="Quản trị Linux/Windows, vòng đời tài khoản, kiểm kê tài sản, giám sát thời gian thực.">Quản trị Linux/Windows, vòng đời tài khoản, kiểm kê tài sản, giám sát thời gian thực.</p>
-      </div>
-      <div class="cap">
-        <span class="cap-tag">RSK</span>
-        <h3 data-en="Risk & Compliance" data-vi="Rủi ro & Tuân thủ">Rủi ro & Tuân thủ</h3>
-        <p data-en="Security assessments, hardening audits, vulnerability tracking, access review checklists." data-vi="Đánh giá bảo mật, audit hardening, theo dõi lỗ hổng, checklist rà soát quyền truy cập.">Đánh giá bảo mật, audit hardening, theo dõi lỗ hổng, checklist rà soát quyền truy cập.</p>
-      </div>
-      <div class="cap">
-        <span class="cap-tag">AUT</span>
-        <h3 data-en="Automation" data-vi="Tự động hóa">Tự động hóa</h3>
-        <p data-en="Telegram bot reporting, Skycom system builds, infra-as-code, systemd services." data-vi="Bot báo cáo Telegram, phát triển hệ thống Skycom, infra-as-code, systemd services.">Bot báo cáo Telegram, phát triển hệ thống Skycom, infra-as-code, systemd services.</p>
-      </div>
-      <div class="cap">
-        <span class="cap-tag">CST</span>
-        <h3 data-en="Cost Optimization" data-vi="Tối ưu Chi phí">Tối ưu Chi phí</h3>
-        <p data-en="Service cost analysis, carrier negotiation, infrastructure efficiency, budgeting." data-vi="Phân tích chi phí dịch vụ, đàm phán nhà mạng, tối ưu hiệu suất hạ tầng, lập ngân sách.">Phân tích chi phí dịch vụ, đàm phán nhà mạng, tối ưu hiệu suất hạ tầng, lập ngân sách.</p>
-      </div>
-    </div>
-  </section>
+    </dl>
+  </article>
+</div></section>
 
-  <section id="topology">
-    <div class="eyebrow" data-en="what i actually run" data-vi="hạ tầng đang vận hành">hạ tầng đang vận hành</div>
-    <h2 data-en="topology.svg" data-vi="topology.svg">topology.svg</h2>
-    <p class="lede" data-en="Not a mockup — this mirrors the real segmentation across gateway, servers, storage, and VLANs. Click or tab through a node to see what it does and where it's boxed in." data-vi="Không phải sơ đồ minh hoạ — đây phản ánh đúng cách phân đoạn thật giữa gateway, server, storage và các VLAN. Bấm hoặc tab qua từng node để xem nó làm gì và bị giới hạn ở đâu.">Không phải sơ đồ minh hoạ — đây phản ánh đúng cách phân đoạn thật giữa gateway, server, storage và các VLAN. Bấm hoặc tab qua từng node để xem nó làm gì và bị giới hạn ở đâu.</p>
+<section class="section" id="hanh-trinh" aria-labelledby="h-exp"><div class="wrap">
+  <div class="section-head"><h2 id="h-exp">Hành trình kỹ thuật</h2><p class="sub">Các giai đoạn được nhóm theo lĩnh vực làm việc.</p></div>
+  <!-- CONFIRM: toàn bộ mục này giữ nguyên từ bản gốc, chưa xác minh (data-verify="pending").
+  - Ba giai đoạn (Hiện tại, 2025, 2024–2025) chồng lấn thời gian: cần ngày bắt đầu/kết thúc thật.
+  - Các tiêu đề là lĩnh vực làm việc, không phải chức danh. Thêm đơn vị và chức danh nếu muốn.
+  - GPA 3.7/4.0 và tên trường lấy từ bản gốc. -->
+  <ol class="ledger">
+    <!-- CONFIRM: mốc bắt đầu, đơn vị, phạm vi trách nhiệm -->
+    <li data-verify="pending"><time>Hiện tại</time><div><h3>IT Infrastructure &amp; Security</h3><p>Quản trị hệ thống, network, server, Linux/VPS, IT operations, security và triển khai công cụ nội bộ.</p></div></li>
+    <!-- CONFIRM: khác gì giai đoạn "Hiện tại"? đơn vị, công cụ automation cụ thể -->
+    <li data-verify="pending"><time datetime="2025">2025</time><div><h3>Infrastructure &amp; Automation</h3><p>Phát triển workflow automation, triển khai dịch vụ và công cụ hỗ trợ vận hành hạ tầng.</p></div></li>
+    <!-- CONFIRM: đơn vị hoặc dự án web đã làm -->
+    <li data-verify="pending"><time>2024–2025</time><div><h3>IT Systems &amp; Web Development</h3><p>Thực hành quản trị hệ thống, bảo mật và phát triển ứng dụng web.</p></div></li>
+    <!-- CONFIRM: năm học, GPA, xác nhận thông tin -->
+    <li data-verify="pending"><time>Học vấn</time><div><h3>Information Technology, Dalat College</h3><p>GPA 3.7 / 4.0.</p></div></li>
+  </ol>
+</div></section>
 
-    <div class="topo-grid">
-      <div class="topo-svg-wrap">
-        <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg">
-          <!-- links -->
-          <line class="topo-link" x1="95" y1="170" x2="130" y2="170"/>
-          <line class="topo-link" x1="176" y1="170" x2="298" y2="170"/>
-          <line class="topo-link vpn" x1="150" y1="150" x2="498" y2="78" transform="translate(0,0)"/>
-          <line class="topo-link" x1="346" y1="170" x2="498" y2="170"/>
-          <line class="topo-link" x1="346" y1="178" x2="498" y2="266"/>
-          <line class="topo-link" x1="346" y1="162" x2="500" y2="94"/>
-          <line class="topo-link" x1="546" y1="170" x2="716" y2="90"/>
-          <line class="topo-link" x1="546" y1="170" x2="716" y2="170"/>
-          <line class="topo-link" x1="546" y1="170" x2="716" y2="250"/>
-
-          <!-- internet cloud -->
-          <g>
-            <path class="topo-cloud" d="M32 178 a14 14 0 0 1 0-28 a18 18 0 0 1 34-8 a14 14 0 0 1 4 36 z"/>
-            <text x="47" y="212" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--font-mono)">INTERNET</text>
-          </g>
-
-          <!-- nodes -->
-          <g class="topo-node" data-key="firewall" tabindex="0" role="button" aria-label="Firewall / Router">
-            <circle cx="150" cy="170" r="26"/>
-            <text x="150" y="174" text-anchor="middle" font-size="9">FW</text>
-            <text x="150" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)">FIREWALL</text>
-          </g>
-
-          <g class="topo-node" data-key="core" tabindex="0" role="button" aria-label="Core Switch">
-            <circle cx="322" cy="170" r="26"/>
-            <text x="322" y="174" text-anchor="middle" font-size="9">SW</text>
-            <text x="322" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)">CORE SWITCH</text>
-          </g>
-
-          <g class="topo-node" data-key="vps" tabindex="0" role="button" aria-label="VPS Cloud">
-            <circle cx="522" cy="78" r="24"/>
-            <text x="522" y="82" text-anchor="middle" font-size="8.5">VPS</text>
-            <text x="522" y="112" text-anchor="middle" font-size="9.5" fill="var(--muted)">CLOUD</text>
-          </g>
-
-          <g class="topo-node" data-key="onprem" tabindex="0" role="button" aria-label="On-prem server">
-            <circle cx="522" cy="170" r="24"/>
-            <text x="522" y="174" text-anchor="middle" font-size="8.5">SRV</text>
-            <text x="522" y="204" text-anchor="middle" font-size="9.5" fill="var(--muted)">ON-PREM</text>
-          </g>
-
-          <g class="topo-node" data-key="nas" tabindex="0" role="button" aria-label="NAS storage">
-            <circle cx="522" cy="266" r="24"/>
-            <text x="522" y="270" text-anchor="middle" font-size="8.5">NAS</text>
-            <text x="522" y="300" text-anchor="middle" font-size="9.5" fill="var(--muted)">20 TB</text>
-          </g>
-
-          <g class="topo-node" data-key="vlan_sales" tabindex="0" role="button" aria-label="VLAN Sales">
-            <circle cx="740" cy="90" r="19"/>
-            <text x="740" y="94" text-anchor="middle" font-size="8">V1</text>
-          </g>
-          <g class="topo-node" data-key="vlan_office" tabindex="0" role="button" aria-label="VLAN Office">
-            <circle cx="740" cy="170" r="19"/>
-            <text x="740" y="174" text-anchor="middle" font-size="8">V2</text>
-          </g>
-          <g class="topo-node" data-key="vlan_guest" tabindex="0" role="button" aria-label="VLAN Guest">
-            <circle cx="740" cy="250" r="19"/>
-            <text x="740" y="254" text-anchor="middle" font-size="8">V3</text>
-          </g>
-        </svg>
-        <div class="topo-hint" data-en="dashed line = VPN tunnel over the internet" data-vi="đường nét đứt = đường hầm VPN qua internet">đường nét đứt = đường hầm VPN qua internet</div>
-      </div>
-
-      <div class="console">
-        <div class="console-bar"><span></span><span></span><span></span><span class="console-title mono">node.info</span></div>
-        <div class="console-body topo-panel-body" id="topoPanel"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cases">
-    <div class="eyebrow" data-en="case files" data-vi="hồ sơ vụ việc">hồ sơ vụ việc</div>
-    <h2 data-en="Two problems, not two bullet points" data-vi="Hai vấn đề thật, không phải hai gạch đầu dòng">Hai vấn đề thật, không phải hai gạch đầu dòng</h2>
-    <p class="lede" data-en="Anyone can list 'network hardening' and 'backup management' on a CV. Here's what those actually meant in practice." data-vi="Ai cũng có thể ghi 'hardening mạng' hay 'quản lý backup' lên CV. Đây là những gì hai việc đó thật sự đòi hỏi trong thực tế.">Ai cũng có thể ghi "hardening mạng" hay "quản lý backup" lên CV. Đây là những gì hai việc đó thật sự đòi hỏi trong thực tế.</p>
-
-    <div class="case-card">
-      <div class="case-head">
-        <span class="ticket">SEC-014</span>
-        <span class="sev">SEV-2</span>
-        <span class="status" data-en="resolved" data-vi="đã xử lý">đã xử lý</span>
-      </div>
-      <h3 data-en="Flat network → segmented, auditable infrastructure" data-vi="Mạng phẳng → hạ tầng phân đoạn, có thể audit">Mạng phẳng → hạ tầng phân đoạn, có thể audit</h3>
-      <div class="case-body">
-        <div class="case-col">
-          <div class="case-label" data-en="issue" data-vi="vấn đề">vấn đề</div>
-          <p data-en="All departments, workstations, and servers sat on one flat network. Any machine could reach the NAS or internal servers directly — and there was no log of who accessed what." data-vi="Toàn bộ phòng ban, máy trạm và server dùng chung một dải mạng phẳng. Bất kỳ máy nào cũng ping thẳng được tới NAS hay server nội bộ — và không có log ghi lại ai đã truy cập gì.">Toàn bộ phòng ban, máy trạm và server dùng chung một dải mạng phẳng. Bất kỳ máy nào cũng ping thẳng được tới NAS hay server nội bộ — và không có log ghi lại ai đã truy cập gì.</p>
-        </div>
-        <div class="case-arrow">→</div>
-        <div class="case-col">
-          <div class="case-label" data-en="response" data-vi="xử lý">xử lý</div>
-          <p data-en="Mapped the network by department, deployed VLAN segmentation + ACLs on MikroTik, separated the admin plane from the user plane, moved all remote access to VPN, and wrote firewall policy on least-privilege by default." data-vi="Vẽ lại sơ đồ mạng theo phòng ban, triển khai VLAN + ACL trên MikroTik, tách domain quản trị khỏi domain người dùng, chuyển toàn bộ truy cập từ xa sang VPN, và viết chính sách firewall theo nguyên tắc least-privilege mặc định.">Vẽ lại sơ đồ mạng theo phòng ban, triển khai VLAN + ACL trên MikroTik, tách domain quản trị khỏi domain người dùng, chuyển toàn bộ truy cập từ xa sang VPN, và viết chính sách firewall theo nguyên tắc least-privilege mặc định.</p>
-        </div>
-        <div class="case-arrow">→</div>
-        <div class="case-col">
-          <div class="case-label" data-en="outcome" data-vi="kết quả">kết quả</div>
-          <p data-en="No device reaches the NAS or internal servers unless it's on the right VLAN with the right ACL. 100% of remote access goes through VPN, with a per-session log." data-vi="Không thiết bị nào chạm được vào NAS hay server nội bộ nếu không đúng VLAN + ACL. 100% truy cập từ xa đi qua VPN, có log theo từng phiên.">Không thiết bị nào chạm được vào NAS hay server nội bộ nếu không đúng VLAN + ACL. 100% truy cập từ xa đi qua VPN, có log theo từng phiên.</p>
-        </div>
-      </div>
-      <div class="case-metric" data-en="→ attack surface: one flat network → 4 isolated VLANs" data-vi="→ bề mặt tấn công: một mạng phẳng → 4 VLAN cô lập">→ bề mặt tấn công: một mạng phẳng → 4 VLAN cô lập</div>
-    </div>
-
-    <div class="case-card">
-      <div class="case-head">
-        <span class="ticket">OPS-027</span>
-        <span class="sev">SEV-1</span>
-        <span class="status" data-en="resolved" data-vi="đã xử lý">đã xử lý</span>
-      </div>
-      <h3 data-en="Backups existed. Recoverability didn't." data-vi="Backup thì có. Khả năng khôi phục thì không.">Backup thì có. Khả năng khôi phục thì không.</h3>
-      <div class="case-body">
-        <div class="case-col">
-          <div class="case-label" data-en="issue" data-vi="vấn đề">vấn đề</div>
-          <p data-en="Backups ran automatically on schedule, but had never actually been restored. A test restore turned up a corrupted dump file that silently failed the whole run." data-vi="Backup chạy tự động đúng lịch, nhưng chưa từng được restore thử trong thực tế. Một lần test restore phát hiện file dump bị lỗi khiến cả quá trình thất bại âm thầm.">Backup chạy tự động đúng lịch, nhưng chưa từng được restore thử trong thực tế. Một lần test restore phát hiện file dump bị lỗi khiến cả quá trình thất bại âm thầm.</p>
-        </div>
-        <div class="case-arrow">→</div>
-        <div class="case-col">
-          <div class="case-label" data-en="response" data-vi="xử lý">xử lý</div>
-          <p data-en="Built a tiered backup schedule (daily / weekly / monthly), added a checksum integrity check after every run, wrote an alert for silent failures, and scheduled recurring restore drills on an isolated environment." data-vi="Xây lịch backup nhiều tầng (ngày / tuần / tháng), thêm bước kiểm tra checksum sau mỗi lần chạy, viết cảnh báo cho các lỗi âm thầm, và lên lịch diễn tập restore định kỳ trên môi trường tách biệt.">Xây lịch backup nhiều tầng (ngày / tuần / tháng), thêm bước kiểm tra checksum sau mỗi lần chạy, viết cảnh báo cho các lỗi âm thầm, và lên lịch diễn tập restore định kỳ trên môi trường tách biệt.</p>
-        </div>
-        <div class="case-arrow">→</div>
-        <div class="case-col">
-          <div class="case-label" data-en="outcome" data-vi="kết quả">kết quả</div>
-          <p data-en="Backup failures now get caught before they're ever needed for real. Recovery is a tested, logged procedure — not a hope." data-vi="Lỗi backup được phát hiện trước khi cần dùng thật. Restore giờ là một quy trình đã được kiểm chứng và có log — không còn là niềm tin.">Lỗi backup được phát hiện trước khi cần dùng thật. Restore giờ là một quy trình đã được kiểm chứng và có log — không còn là niềm tin.</p>
-        </div>
-      </div>
-      <div class="case-metric" data-en="→ restore drills: never tested → run on a fixed schedule, every result logged" data-vi="→ diễn tập restore: chưa từng test → chạy định kỳ theo lịch, mọi kết quả đều có log">→ diễn tập restore: chưa từng test → chạy định kỳ theo lịch, mọi kết quả đều có log</div>
-    </div>
-  </section>
-
-  <section id="responsibilities">
-    <div class="eyebrow" data-en="responsibility ledger" data-vi="sổ trách nhiệm">sổ trách nhiệm</div>
-    <h2 data-en="13 core duties" data-vi="13 trách nhiệm chính">13 trách nhiệm chính</h2>
-    <p class="lede" data-en="Grouped by ownership. The flag on each line is the real constraint I'm working against, not a decoration." data-vi="Phân nhóm theo mức độ sở hữu công việc. Dòng cảnh báo bên dưới là giới hạn thực tế đang gặp phải, không phải trang trí.">Phân nhóm theo mức độ sở hữu công việc. Dòng cảnh báo bên dưới là giới hạn thực tế đang gặp phải, không phải trang trí.</p>
-
-    <div class="resp-groupline"><h3 data-en="Specialized IT" data-vi="Chuyên môn IT">Chuyên môn IT</h3><span class="count mono">10</span><span class="rail"></span></div>
-    <div id="resp-spec"></div>
-
-    <div class="resp-groupline"><h3 data-en="Cross-functional support" data-vi="Hỗ trợ liên chức năng">Hỗ trợ liên chức năng</h3><span class="count mono">03</span><span class="rail"></span></div>
-    <div id="resp-supp"></div>
-
-    <div class="resp-groupline"><h3 data-en="Business intelligence & verification" data-vi="Business Intelligence & Xác minh">Business Intelligence & Xác minh</h3><span class="count mono">01</span><span class="rail"></span></div>
-    <div id="resp-bi"></div>
-  </section>
-
-  <section id="log">
-    <div class="eyebrow" data-en="career log" data-vi="nhật ký sự nghiệp">nhật ký sự nghiệp</div>
-    <h2 data-en="git log --oneline" data-vi="git log --oneline">git log --oneline</h2>
-    <div class="log" id="log-list"></div>
-  </section>
-
-  <section id="contact">
-    <div class="eyebrow" data-en="reach me" data-vi="liên hệ">liên hệ</div>
-    <h2 data-en="Open a channel" data-vi="Mở một kênh liên lạc">Mở một kênh liên lạc</h2>
-    <div class="contact-panel">
-      <div class="contact-line"><span class="prompt">$</span><span data-en="mail --to" data-vi="mail --to">mail --to</span><a href="mailto:nguyentritai210804@gmail.com">nguyentritai210804@gmail.com</a></div>
-      <div class="contact-line"><span class="prompt">$</span><span>ssh git@</span><a href="https://github.com/GruGruDev" target="_blank" rel="noopener">github.com/GruGruDev</a></div>
-      <div class="contact-line"><span class="prompt">$</span><span>open</span><a href="https://www.linkedin.com/in/nguyentritai2108/" target="_blank" rel="noopener">linkedin.com/in/nguyentritai2108</a></div>
-    </div>
-  </section>
-
-  <footer>
-    <span id="footerText"></span>
-  </footer>
+<section class="section contact" id="lien-he" aria-labelledby="h-contact"><div class="wrap">
+  <h2 id="h-contact">Cùng xây dựng hệ thống tốt hơn.</h2>
+  <p class="sub">Nếu bạn cần người làm IT Infrastructure, System Administration hoặc Cybersecurity với tư duy vận hành thực tế, hãy gửi email cho tôi.</p>
+  <a class="mail" href="mailto:nguyentritai210804@gmail.com">nguyentritai210804@gmail.com</a>
+  
+  <div class="links"><a href="cv.pdf" download>Tải CV<span>PDF</span></a><a href="https://github.com/GruGruDev" target="_blank" rel="noopener">GitHub<span>GruGruDev</span></a><a href="https://www.linkedin.com/in/nguyentritai2108/" target="_blank" rel="noopener">LinkedIn<span>nguyentritai2108</span></a></div>
+</div></section>
 </main>
 
+<footer><div class="wrap"><span>© <span id="year">2026</span> Bug</span><span>IT Infrastructure &amp; Cybersecurity</span></div></footer>
+
 <script>
-const translations = {
-  vi: {
-    footer: "© {year} Bug — Hạ tầng IT & An ninh mạng."
-  },
-  en: {
-    footer: "© {year} Bug — IT Infrastructure & Cybersecurity."
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  $('#year').textContent = new Date().getFullYear();
+
+  /* Mobile menu */
+  const mb = $('#menu-btn'), mp = $('#menu-panel');
+  const setMenu = o => { mb.setAttribute('aria-expanded', String(o)); mp.hidden = !o; };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  mp.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mp.hidden) { setMenu(false); mb.focus(); } });
+
+  /* System map: radiogroup with roving tabindex */
+  const bands = $$('.band'), links = $$('.link'), restore = $('.restore'), panels = $$('.detail');
+  const ids = bands.map(b => b.id);
+  function select(i, focus) {
+    const cur = ids[i];
+    bands.forEach((b, j) => { b.setAttribute('aria-checked', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+    panels.forEach((p, j) => { p.hidden = i !== j; });
+    links.forEach(l => l.classList.toggle('on', l.dataset.l.split('-').includes(cur)));
+    restore.classList.toggle('on', cur === 'compute' || cur === 'data');
+    if (focus) bands[i].focus();
   }
-};
-
-const responsibilities = {
-  spec: [
-    {t:{vi:"Giám sát & Quản lý Mạng",en:"Network Management & Monitoring"}, d:{vi:"Quản lý & giám sát hệ thống mạng nội bộ",en:"Manage and monitor the internal network"}, freq:{vi:"Hằng ngày",en:"Daily"}, flag:{vi:"Chưa có công cụ giám sát tập trung",en:"No centralized monitoring tool yet"}, warn:true},
-    {t:{vi:"Xử lý Sự cố Hạ tầng",en:"Infrastructure Incident Response"}, d:{vi:"Xử lý sự cố hạ tầng (mạng, server, thiết bị)",en:"Resolve infrastructure incidents (network, servers, devices)"}, freq:{vi:"Hằng ngày + Overtime",en:"Daily + overtime"}, flag:{vi:"Phụ thuộc thông tin từ các phòng ban",en:"Depends on input from other departments"}, warn:true},
-    {t:{vi:"Kiểm soát Truy cập & Phân quyền",en:"Access Control & Permissions"}, d:{vi:"Quản lý tài khoản & phân quyền hệ thống",en:"Manage accounts and system permissions"}, freq:{vi:"Hằng ngày",en:"Daily"}, flag:{vi:"Chưa có quy trình phân quyền chuẩn",en:"No standardized access process yet"}, warn:true},
-    {t:{vi:"Quản lý Tài sản IT",en:"IT Asset Management"}, d:{vi:"Quản lý tài sản công nghệ & kiểm kê",en:"Track and inventory technology assets"}, freq:{vi:"Hằng ngày",en:"Daily"}, flag:{vi:"Chưa có hệ thống quản lý tập trung",en:"No centralized asset system yet"}, warn:true},
-    {t:{vi:"Backup & Phục hồi Dữ liệu",en:"Data Backup & Recovery"}, d:{vi:"Backup dữ liệu định kỳ & đảm bảo an toàn",en:"Run scheduled backups and ensure data safety"}, freq:{vi:"Chu kỳ + Overtime",en:"Cyclic + overtime"}, flag:{vi:"Dung lượng lưu trữ hạn chế",en:"Storage capacity is limited"}, warn:true},
-    {t:{vi:"Tối ưu Chi phí & Ngân sách",en:"Cost Optimization & Budgeting"}, d:{vi:"Tối ưu chi phí dịch vụ mạng & hệ thống",en:"Optimize network and system service costs"}, freq:{vi:"Chu kỳ",en:"Cyclic"}, flag:{vi:"Thiếu dữ liệu tổng hợp chi phí",en:"Cost data isn't consolidated"}, warn:true},
-    {t:{vi:"Bảo mật & Đánh giá Rủi ro",en:"Security & Risk Assessment"}, d:{vi:"Kiểm tra & đánh giá rủi ro hệ thống",en:"Audit and assess system risk"}, freq:{vi:"Chu kỳ",en:"Cyclic"}, flag:{vi:"Chưa có checklist chuẩn",en:"No standardized checklist yet"}, warn:true},
-    {t:{vi:"Quản lý Hệ thống Skycom",en:"Skycom System Management"}, d:{vi:"Quản lý, vận hành & phát triển hệ thống Skycom",en:"Manage, operate and build out the Skycom system"}, freq:{vi:"Hằng ngày + Overtime",en:"Daily + overtime"}, flag:{vi:"Tài liệu hạn chế từ bên thứ 3",en:"Limited docs from the third-party vendor"}, warn:true},
-    {t:{vi:"Phát triển Telegram Bot",en:"Telegram Bot Development"}, d:{vi:"Phát triển bot tự động hóa (kho, GDB, báo cáo)",en:"Build automation bots (warehouse, GDB, reporting)"}, freq:{vi:"Hằng ngày + Overtime",en:"Daily + overtime"}, flag:{vi:"Chưa có hệ thống quản lý tập trung",en:"No centralized management system yet"}, warn:true},
-    {t:{vi:"Tối ưu & Đổi mới Hệ thống",en:"System Optimization & Innovation"}, d:{vi:"Tối ưu vận hành, cải tiến & tự động hóa",en:"Improve operations through optimization and automation"}, freq:{vi:"Chu kỳ",en:"Cyclic"}, flag:{vi:"Chủ động định hướng phát triển",en:"Self-directed roadmap"}, warn:false}
-  ],
-  supp: [
-    {t:{vi:"Hỗ trợ Hệ thống GDB",en:"GDB System Support"}, d:{vi:"Hỗ trợ xử lý GDB khi nhân sự vắng mặt",en:"Cover GDB processing when staff are unavailable"}, freq:{vi:"Chu kỳ (On-call)",en:"Cyclic (on-call)"}, flag:{vi:"Phụ thuộc nhiều bộ phận",en:"Depends on multiple departments"}, warn:true},
-    {t:{vi:"Hỗ trợ Vận hành Cashier",en:"Cashier Operations Support"}, d:{vi:"Hỗ trợ quầy cashier khi thiếu nhân sự",en:"Cover the cashier desk when short-staffed"}, freq:{vi:"Chu kỳ (On-call)",en:"Cyclic (on-call)"}, flag:{vi:"Không thuộc chuyên môn chính",en:"Outside core specialty"}, warn:true},
-    {t:{vi:"Hỗ trợ Giao tiếp Nội bộ",en:"Internal Communication Support"}, d:{vi:"Hỗ trợ gửi thư & chứng từ nội bộ",en:"Help route internal mail and documents"}, freq:{vi:"Chu kỳ (Phát sinh)",en:"Cyclic (as-needed)"}, flag:{vi:"Công việc phát sinh, khó lên lịch trước",en:"Ad hoc, hard to schedule ahead"}, warn:true}
-  ],
-  bi: [
-    {t:{vi:"Xác minh Đơn hàng & Dữ liệu Khách hàng",en:"Order & Customer Data Verification"}, d:{vi:"Kiểm tra & xác minh đơn hàng, thông tin khách hàng",en:"Verify orders and customer information"}, freq:{vi:"Hằng ngày + Overtime",en:"Daily + overtime"}, flag:{vi:"Khối lượng lớn, cần sẵn sàng liên tục",en:"High volume, needs continuous availability"}, warn:true}
-  ]
-};
-
-const topoData = {
-  firewall: {
-    t:{vi:"Firewall / Router biên",en:"Edge Firewall / Router"},
-    tags:["MikroTik","VPN GW"],
-    d:{vi:"Định tuyến biên, NAT, chính sách firewall theo tầng, VPN site-to-site cho truy cập từ xa.",en:"Edge routing, NAT, layered firewall policy, site-to-site VPN for remote access."}
-  },
-  core: {
-    t:{vi:"Core Switch",en:"Core Switch"},
-    tags:["VLAN","802.1Q"],
-    d:{vi:"Phân đoạn mạng theo VLAN cho từng phòng ban, cô lập traffic, giảm bề mặt tấn công.",en:"VLAN segmentation per department, traffic isolation, reduced attack surface."}
-  },
-  vps: {
-    t:{vi:"VPS (Cloud)",en:"VPS (Cloud)"},
-    tags:["Nginx","PostgreSQL","Certbot"],
-    d:{vi:"Máy chủ public-facing, SSL tự động gia hạn qua Nginx + certbot, PostgreSQL cho dữ liệu vận hành. Kết nối về mạng nội bộ qua VPN, không lộ trực tiếp.",en:"Public-facing services, auto-renewing SSL via Nginx + certbot, PostgreSQL for operational data. Reaches the internal network only through VPN."}
-  },
-  onprem: {
-    t:{vi:"On-prem — bug-B560M-D2V",en:"On-prem — bug-B560M-D2V"},
-    tags:["Ubuntu","PM2","systemd"],
-    d:{vi:"Node tính toán nội bộ, chạy service qua PM2/systemd, không phơi bày trực tiếp ra internet.",en:"Internal compute node, services run via PM2/systemd, never directly exposed to the internet."}
-  },
-  nas: {
-    t:{vi:"NAS — 20TB",en:"NAS — 20TB"},
-    tags:["RAID","Backup","Isolated"],
-    d:{vi:"Lưu trữ backup nhiều tầng, kiểm tra tính toàn vẹn định kỳ, tách biệt khỏi mạng public.",en:"Tiered backup storage, periodic integrity checks, isolated from the public network."}
-  },
-  vlan_sales: {
-    t:{vi:"VLAN — Kinh doanh",en:"VLAN — Sales"},
-    tags:["ACL"],
-    d:{vi:"Truy cập giới hạn theo ACL, không thấy được các VLAN khác.",en:"Access limited by ACL, cannot see other VLANs."}
-  },
-  vlan_office: {
-    t:{vi:"VLAN — Văn phòng",en:"VLAN — Office"},
-    tags:["ACL"],
-    d:{vi:"Tách biệt khỏi VLAN sản xuất & khách, giảm rủi ro lan truyền sự cố.",en:"Separated from production & guest VLANs, reduces incident spread risk."}
-  },
-  vlan_guest: {
-    t:{vi:"VLAN — Khách",en:"VLAN — Guest"},
-    tags:["Isolated"],
-    d:{vi:"Mạng khách cô lập hoàn toàn, không route vào mạng nội bộ.",en:"Fully isolated guest network, no routing into the internal network."}
-  }
-};
-let topoActive = 'firewall';
-
-function renderTopoPanel(){
-  const n = topoData[topoActive];
-  const panel = document.getElementById('topoPanel');
-  panel.innerHTML = `
-    <h3>${n.t[currentLang]}</h3>
-    <div class="tags">${n.tags.map(tag=>`<span class="cap-tag">${tag}</span>`).join('')}</div>
-    <p class="desc">${n.d[currentLang]}</p>
-  `;
-  document.querySelectorAll('.topo-node').forEach(el=>{
-    el.classList.toggle('active', el.getAttribute('data-key') === topoActive);
-  });
-}
-
-function bindTopoNodes(){
-  document.querySelectorAll('.topo-node').forEach(el=>{
-    const key = el.getAttribute('data-key');
-    el.addEventListener('mouseenter', ()=>{ topoActive = key; renderTopoPanel(); });
-    el.addEventListener('focus', ()=>{ topoActive = key; renderTopoPanel(); });
-    el.addEventListener('click', ()=>{ topoActive = key; renderTopoPanel(); });
-    el.addEventListener('keydown', (e)=>{
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); topoActive = key; renderTopoPanel(); }
+  bands.forEach((b, i) => {
+    b.addEventListener('click', () => select(i));
+    b.addEventListener('keydown', e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); select((i + d + bands.length) % bands.length, true); }
+      else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); select(i); }
     });
   });
-}
+  select(0);
 
-const timeline = [
-  {when:{vi:"Hiện tại",en:"Present"}, hash:"a1c9f2e", title:{vi:"IT Infrastructure & Security Lead",en:"IT Infrastructure & Security Lead"}, note:{vi:"3 máy chủ, 20TB NAS, 13 trách nhiệm chính, vận hành 24/7",en:"3 servers, 20TB NAS, 13 core duties, 24/7 operations"}},
-  {when:{vi:"2025",en:"2025"}, hash:"7d40b81", title:{vi:"Tự động hóa & Phát triển Bot",en:"Automation & Bot Development"}, note:{vi:"Bot Telegram báo cáo doanh thu, nâng cấp hệ thống Skycom",en:"Telegram bot for revenue reporting, Skycom system upgrades"}},
-  {when:{vi:"2025",en:"2025"}, hash:"3f8e0c4", title:{vi:"Hạ tầng NAS cho doanh nghiệp",en:"SME NAS Infrastructure"}, note:{vi:"Hệ thống lưu trữ 20TB, VPN truy cập từ xa, phân quyền theo ACL",en:"20TB storage system, VPN remote access, ACL-based department access"}},
-  {when:{vi:"2024 → 2025",en:"2024 → 2025"}, hash:"9b21aa7", title:{vi:"Bảo mật & Hardening Mạng",en:"Network Security & Hardening"}, note:{vi:"Định tuyến đa ISP, phân đoạn VLAN, VPN, quản lý chính sách firewall",en:"Multi-ISP routing, VLAN segmentation, VPN, firewall policy management"}},
-  {when:{vi:"02/2024 → 05/2024",en:"02/2024 → 05/2024"}, hash:"e6017d3", title:{vi:"Dự án Web Application",en:"Web Application Projects"}, note:{vi:"Website thời trang, nền tảng game với JWT auth, full-stack React & Node.js",en:"Fashion website, game platform with JWT auth, full-stack React & Node.js"}},
-  {when:{vi:"2019 → 2024",en:"2019 → 2024"}, hash:"0000001", title:{vi:"Cao đẳng Đà Lạt — CNTT (GPA 3.7/4)",en:"Dalat College — IT (GPA 3.7/4)"}, note:{vi:"Tốt nghiệp loại giỏi, định hướng thực hành hạ tầng & hệ thống",en:"Graduated with distinction, hands-on infrastructure & systems focus"}}
-];
+  /* Current section in nav */
+  const navs = $$('.nav-links a');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    navs.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach(s => io.observe(s));
 
-let currentLang = localStorage.getItem('language') || 'vi';
-
-function renderResp(){
-  const groups = [['resp-spec','spec','spec'], ['resp-supp','supp','supp'], ['resp-bi','bi','bi']];
-  groups.forEach(([elId, key, cls])=>{
-    const el = document.getElementById(elId);
-    el.innerHTML = responsibilities[key].map(r=>`
-      <div class="resp-row ${cls}">
-        <div class="rail-bar"></div>
-        <div class="resp-main">
-          <div class="title">${r.t[currentLang]}</div>
-          <div class="desc">${r.d[currentLang]}</div>
-          <div class="flag ${r.warn ? 'warn':'win'}">${r.warn ? '▲' : '✓'} <span>${r.flag[currentLang]}</span></div>
-        </div>
-        <div class="resp-freq">${r.freq[currentLang]}</div>
-      </div>
-    `).join('');
-  });
-}
-
-function renderLog(){
-  const el = document.getElementById('log-list');
-  el.innerHTML = timeline.map(t=>`
-    <div class="log-entry">
-      <div class="log-when mono">${t.hash} · ${t.when[currentLang]}</div>
-      <div class="log-title">${t.title[currentLang]}</div>
-      <div class="log-note">${t.note[currentLang]}</div>
-    </div>
-  `).join('');
-}
-
-function updatePageContent(){
-  document.querySelectorAll('[data-en][data-vi]').forEach(elx=>{
-    const val = elx.getAttribute('data-' + currentLang);
-    if(val) elx.innerHTML = val;
-  });
-  document.documentElement.lang = currentLang;
-  const year = new Date().getFullYear();
-  document.getElementById('footerText').textContent = translations[currentLang].footer.replace('{year}', year);
-  renderResp();
-  renderLog();
-  renderTopoPanel();
-}
-
-document.getElementById('langToggle').addEventListener('click', ()=>{
-  currentLang = currentLang === 'vi' ? 'en' : 'vi';
-  localStorage.setItem('language', currentLang);
-  updatePageContent();
-});
-
-const root = document.documentElement;
-const savedTheme = localStorage.getItem('theme');
-if(savedTheme){ root.setAttribute('data-theme', savedTheme); }
-else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches){ root.setAttribute('data-theme','light'); }
-document.getElementById('themeToggle').addEventListener('click', ()=>{
-  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  root.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-});
-
-bindTopoNodes();
-updatePageContent();
-
-// scroll progress + active nav + to-top
-const progress = document.getElementById('progress');
-const toTop = document.getElementById('toTop');
-const sections = ['about','capabilities','topology','cases','responsibilities','log','contact'];
-const navLinks = [...document.querySelectorAll('.navlinks a')];
-
-function onScroll(){
-  const s = document.documentElement.scrollTop;
-  const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  progress.style.width = (h>0 ? s/h*100 : 0) + '%';
-  sections.forEach(id=>{
-    const elx = document.getElementById(id);
-    if(!elx) return;
-    const rect = elx.getBoundingClientRect();
-    const inView = rect.top < window.innerHeight/2 && rect.bottom > 0;
-    navLinks.forEach(a=>{ if(a.getAttribute('href') === '#'+id) a.classList.toggle('active', inView); });
-  });
-  toTop.classList.toggle('show', s > 400);
-}
-window.addEventListener('scroll', onScroll, {passive:true});
-onScroll();
-toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+  /* Theme + language (VI default; EN via text-node dictionary) */
+  const root = document.documentElement;
+  const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const EN = {"Bỏ qua điều hướng": "Skip navigation", "Năng lực": "Skills", "Dự án": "Projects", "Hành trình": "Journey", "Liên hệ": "Contact", "Bug — về đầu trang": "Bug — back to top", "Điều hướng chính": "Main navigation", "Điều hướng di động": "Mobile navigation", "Giữ hệ thống vận hành.": "Keep systems running.", "Giữ dữ liệu an toàn.": "Keep data safe.", "Tôi xây dựng, vận hành và bảo vệ hạ tầng IT: network, server Linux/Windows, backup, hardening và automation. Trọng tâm là hệ thống ổn định, quyền truy cập có kiểm soát và khả năng phục hồi khi sự cố xảy ra.": "I build, operate and secure IT infrastructure: networks, Linux/Windows servers, backup, hardening and automation. My focus is stable systems, controlled access and the ability to recover when something goes wrong.", "Xem dự án": "View projects", "Tải CV": "Download CV", "Hình 1. Hạ tầng theo lớp. Chọn một lớp để xem tôi làm gì ở đó. Sơ đồ khái niệm, không phải topology của hệ thống thật.": "Figure 1. Infrastructure by layer. Select a layer to see what I do there. A conceptual diagram, not the topology of any real system.", "Các lớp hạ tầng: Edge, Core, Compute, Data": "Infrastructure layers: Edge, Core, Compute, Data", "Bên ngoài": "External", "ranh giới": "boundary", "phân đoạn": "segmentation", "dịch vụ": "services", "phục hồi": "recovery", "Nơi traffic từ bên ngoài đi vào hệ thống. Tôi làm việc với routing trên MikroTik, firewall policy và VPN cho truy cập từ xa.": "Where outside traffic enters the system. I work with routing on MikroTik, firewall policy and VPN for remote access.", "Đường vào nào thực sự cần mở, và ai cần dùng nó?": "Which entry points really need to be open, and who needs them?", "Phân đoạn mạng theo chức năng bằng VLAN, dùng ACL và firewall rule để giới hạn truy cập ngang giữa các nhóm, đồng thời giới hạn đường truy cập quản trị.": "Segmenting the network by function with VLANs, using ACLs and firewall rules to limit lateral access between groups, and limiting administrative access paths.", "Nhóm nào thật sự cần nói chuyện với nhóm nào?": "Which groups actually need to talk to each other?", "Quản trị Linux và Windows, VPS, triển khai dịch vụ chạy dưới systemd và quản lý vòng đời tài khoản.": "Administering Linux and Windows, VPS, deploying services that run under systemd, and managing the account lifecycle.", "Ai có tài khoản, dịch vụ nào đang chạy, và dưới quyền nào?": "Who has an account, which services are running, and under what privileges?", "Thiết kế backup nhiều tầng, kiểm tra integrity và thực hiện restore test để biết dữ liệu khôi phục được trước khi sự cố xảy ra. Đường nét đứt trên sơ đồ là luồng khôi phục thử.": "Designing multi-tier backup, checking integrity and running restore tests so I know data can be recovered before an incident happens. The dashed line in the diagram is the test-restore path.", "Nếu mất hệ thống hôm nay, tôi đã thử khôi phục chưa?": "If I lost this system today, have I already tried restoring it?", "Cách tôi vận hành": "How I operate", "Bốn nguyên tắc tôi áp dụng khi nhận một hệ thống, và cũng là cách tôi viết các case study bên dưới.": "Four principles I apply when I take over a system, and the way I write the case studies below.", "Backup chỉ có giá trị khi khôi phục được.": "A backup is only worth something if it can be restored.", "Mỗi bản backup cần được kiểm chứng bằng restore test.": "Every backup should be verified with a restore test.", "Quyền tối thiểu, đường quản trị bị giới hạn.": "Least privilege, restricted admin paths.", "Truy cập được cấp theo chức năng, và rà soát quyền truy cập là một phần công việc của tôi.": "Access is granted by function, and access review is part of my work.", "Sự cố phải nhìn thấy được.": "Failures must be visible.", "Theo dõi lỗi của job backup; báo cáo tự động qua Telegram bot.": "Backup job errors are tracked; automated reporting runs through a Telegram bot.", "Quy trình phải đọc được bởi người khác.": "Processes must be readable by someone else.", "Tài liệu hóa và chuẩn hóa quy trình để người khác có thể tiếp quản.": "Documented and standardized so someone else can take over.", "Bản đồ năng lực": "Capability map", "Năm lĩnh vực tôi trực tiếp triển khai và vận hành, kèm công cụ đi cùng.": "Five areas I deploy and operate hands-on, with the tools that go with them.", "Phân đoạn mạng, truy cập từ xa có kiểm soát, firewall policy và xử lý sự cố mạng. Security baseline, rà soát quyền truy cập, theo dõi lỗ hổng và least privilege.": "Network segmentation, controlled remote access, firewall policy and network troubleshooting. Security baselines, access review, vulnerability tracking and least privilege.", "Quản trị server, triển khai dịch vụ và quản lý vòng đời tài khoản.": "Server administration, service deployment and account lifecycle management.", "Chiến lược backup nhiều tầng, kiểm tra toàn vẹn, khôi phục thử và lập kế hoạch phục hồi sau thảm họa.": "Multi-tier backup strategy, integrity checks, test restores and disaster recovery planning.", "Báo cáo tự động, công cụ nội bộ và tích hợp giúp giảm việc lặp lại trong vận hành.": "Automated reporting, internal tools and integrations that reduce repetitive operational work.", "Troubleshooting, hỗ trợ endpoint, quản lý tài sản và chuẩn hóa quy trình.": "Troubleshooting, endpoint support, asset management and process standardization.", "Từ vấn đề đến kết quả": "From problem to outcome", "Các dự án triển khai dịch vụ và vận hành IT được khái quát hóa để bảo vệ thông tin nội bộ. Chỉ nêu công nghệ và phạm vi có thể công khai; không đưa số liệu chưa kiểm chứng.": "Two technical scenarios, generalized so no internal information is exposed. Outcomes are described qualitatively; no measured figures are published.", "Từ mạng phẳng đến phân đoạn có kiểm soát": "From a flat network to controlled segmentation", "Từ backup có lịch đến backup khôi phục được": "From scheduled backups to recoverable backups", "Vấn đề": "Problem", "Hướng tiếp cận": "Approach", "Triển khai": "Implementation", "Kết quả": "Outcome", "Thiết bị và phòng ban dùng chung một network, nên nếu một thiết bị hoặc tài khoản bị xâm phạm, nguy cơ lan ngang (lateral movement) tới các tài nguyên nội bộ khác tăng lên.": "Devices and departments shared one network, so if a device or account were compromised, the risk of lateral movement to other internal resources increased.", "Phân nhóm theo chức năng và chỉ cho phép những luồng truy cập cần thiết (least privilege), kể cả với đường truy cập quản trị.": "Group systems by function and allow only the access flows that are needed (least privilege), including administrative access paths.", "Thiết kế VLAN cho từng nhóm chức năng, cùng ACL và firewall rule kiểm soát lưu lượng giữa các VLAN; giới hạn các đường truy cập quản trị.": "Designed a VLAN for each functional group, with ACLs and firewall rules controlling traffic between VLANs; restricted administrative access paths.", "Phạm vi truy cập không cần thiết được thu hẹp; luồng giữa các nhóm được quy định rõ nên dễ kiểm soát và dễ audit hơn.": "Unnecessary access was narrowed, and traffic between groups is explicitly defined, making the network easier to control and audit.", "Job backup chạy đúng lịch, nhưng trạng thái “job đã chạy” không chứng minh được dữ liệu đọc được và khôi phục được.": "Backup jobs ran on schedule, but a completed job does not prove the data is readable and restorable.", "Tách thành ba câu hỏi riêng: job có chạy không (theo dõi job), dữ liệu có nguyên vẹn không (integrity check) và có khôi phục được không (restore test).": "Split it into three separate questions: did the job run (job monitoring), is the data intact (integrity check), and can it be restored (restore test).", "Lịch backup nhiều tầng; kiểm tra integrity; theo dõi lỗi của job; thực hiện restore test.": "A multi-tier backup schedule, integrity checks, job error tracking and restore tests.", "Quy trình recovery có bước kiểm chứng rõ ràng: độ tin cậy của backup dựa trên restore test thay vì giả định “job đã chạy”.": "The recovery process has an explicit verification step: confidence in a backup rests on a restore test rather than the assumption that the job ran.", "Trước": "Before", "Sau": "After", "Một vùng mạng chung": "One shared network zone", "Phòng ban": "Departments", "Thiết bị": "Devices", "Quản trị": "Admin", "Bản backup": "Backup copy", "Dữ liệu": "Data", "Backup nhiều tầng": "Multi-tier backup", "Theo dõi lỗi": "Error tracking", "Trước: một vùng mạng chung. Sau: ba vùng Phòng ban, Thiết bị, Quản trị, ngăn cách bằng ACL.": "Before: one shared network zone. After: three zones (Departments, Devices, Admin) separated by ACLs.", "Trước: Job backup tạo ra bản backup. Sau: Job, Integrity, Restore test, Verified.": "Before: a backup job produces a backup copy. After: Job, Integrity, Restore test, Verified.", "Kiến trúc khái niệm: mỗi vùng là một VLAN; nét đứt là đường quản trị bị giới hạn.": "Conceptual architecture: each zone is a VLAN; the dashed line is the restricted admin path.", "Kiến trúc khái niệm: nét đứt là phần giám sát và kiểm chứng.": "Conceptual architecture: dashed lines are monitoring and verification.", "Kiến trúc khái niệm: Core kết nối ba vùng VLAN Phòng ban, Thiết bị, Quản trị; đường quản trị bị giới hạn.": "Conceptual architecture: the core connects three VLAN zones (Departments, Devices, Admin); the admin path is restricted.", "Kiến trúc khái niệm: dữ liệu đi qua backup nhiều tầng rồi kiểm tra integrity; theo dõi lỗi và restore test hỗ trợ kiểm chứng.": "Conceptual architecture: data goes through multi-tier backup, then an integrity check; error tracking and restore tests support verification.", "Hành trình kỹ thuật": "Technical journey", "Các giai đoạn được nhóm theo lĩnh vực làm việc.": "Periods are grouped by area of work.", "Hiện tại": "Present", "Học vấn": "Education", "Quản trị hệ thống, network, server, Linux/VPS, IT operations, security và triển khai công cụ nội bộ.": "System and network administration, servers, Linux/VPS, IT operations, security and deploying internal tools.", "Phát triển workflow automation, triển khai dịch vụ và công cụ hỗ trợ vận hành hạ tầng.": "Building workflow automation, deploying services and tools that support infrastructure operations.", "Thực hành quản trị hệ thống, bảo mật và phát triển ứng dụng web.": "Hands-on system administration, security and web application development.", "Cùng xây dựng hệ thống tốt hơn.": "Let’s build better systems.", "Nếu bạn cần người làm IT Infrastructure, System Administration hoặc Cybersecurity với tư duy vận hành thực tế, hãy gửi email cho tôi.": "If you need someone for IT Infrastructure, System Administration or Cybersecurity with a practical operations mindset, email me.", "Các dự án triển khai dịch vụ và vận hành IT được khái quát hóa để bảo vệ thông tin nội bộ. Chỉ nêu công nghệ và phạm vi có thể công khai; không đưa số liệu chưa kiểm chứng.": "Real IT deployment and operations projects are generalized to protect internal information. Only publishable technologies and scope are included; unverified metrics are omitted.", "Từ quản lý tài sản rời rạc đến inventory tập trung": "From fragmented asset tracking to centralized inventory", "IT Operations · Asset management": "IT Operations · Asset Management", "Thông tin thiết bị IT cần được tập trung để hỗ trợ kiểm kê, bàn giao và tra cứu thay vì phụ thuộc vào các bảng theo dõi rời rạc.": "IT asset information needed a centralized source for inventory, handover and lookup instead of relying on scattered tracking sheets.", "Dùng Snipe-IT làm nền tảng inventory; triển khai thành web service trên Linux và tách các thành phần ứng dụng, web server, database.": "Use Snipe-IT as the inventory platform and deploy it as a Linux web service with separate application, web-server and database components.", "Thiết lập Snipe-IT trên Ubuntu, cấu hình Nginx làm web server và MariaDB làm database. Sau khi triển khai, rà soát truy cập ứng dụng và chuẩn bị dữ liệu tài sản theo quy trình kiểm kê/bàn giao.": "Deployed Snipe-IT on Ubuntu, configured Nginx as the web server and MariaDB as the database. Reviewed application access and prepared asset records for inventory and handover workflows.", "Có nền tảng inventory tập trung phục vụ quản lý thiết bị. Không công bố số lượng tài sản hoặc mức độ hoàn tất nếu chưa được xác nhận.": "Established a centralized inventory platform for IT asset management. Asset counts and completion claims are omitted unless verified.", "Triển khai object storage bằng MinIO": "Deploying object storage with MinIO", "Linux · Docker · Storage": "Linux · Docker · Storage", "Cần triển khai một dịch vụ lưu trữ object riêng, có giao diện quản trị và endpoint phục vụ tích hợp.": "A standalone object-storage service was needed, with an administrative console and integration endpoints.", "Đóng gói MinIO bằng Docker để đơn giản hóa việc triển khai và quản lý vòng đời service.": "Containerize MinIO with Docker to simplify deployment and service lifecycle management.", "Thiết lập MinIO trong container, cấu hình các endpoint dịch vụ và console quản trị trên môi trường server. Phần domain, port mapping và cấu hình truy cập được lược bỏ khỏi portfolio.": "Configured MinIO in a container, including service endpoints and the administrative console on a server environment. Domain names, port mappings and access configuration are omitted.", "Hình thành dịch vụ object storage có thể quản lý và tích hợp theo nhu cầu. Không đưa thông tin bucket, credentials, hostname hoặc dữ liệu lưu trữ lên portfolio.": "Set up a manageable object-storage service for integration. Bucket names, credentials, hostnames and stored data are not disclosed.", "Chuẩn bị hạ tầng tổng đài IP cho CSKH": "Preparing IP telephony infrastructure for customer support", "Linux · VoIP · Asterisk": "Linux · VoIP · Asterisk", "Nhu cầu tích hợp hạ tầng gọi điện phục vụ quy trình chăm sóc khách hàng.": "A need to integrate telephony infrastructure into customer-support workflows.", "Sử dụng Asterisk làm nền tảng PBX, tập trung vào triển khai dịch vụ và chuẩn bị cấu hình call flow.": "Use Asterisk as the PBX platform, focusing on service deployment and call-flow preparation.", "Thiết lập môi trường Asterisk server và tiếp cận các thành phần nền tảng của hệ thống VoIP: PBX, endpoint và định tuyến cuộc gọi. Không đưa SIP credential, số điện thoại, IP hay cấu hình trunk lên trang.": "Set up an Asterisk server environment and work with core VoIP components: PBX, endpoints and call routing. SIP credentials, phone numbers, IPs and trunk configuration are not published.", "Đặt nền tảng kỹ thuật cho hướng tích hợp call-center/CSKH; không tuyên bố số lượng cuộc gọi, uptime hoặc trạng thái production khi chưa có số liệu xác minh.": "Established a technical foundation for call-center/customer-support integration. No call-volume, uptime or production claims are made without verified data.", "Sơ đồ triển khai khái niệm, đã lược bỏ domain và thông tin hạ tầng nội bộ.": "Conceptual deployment diagram; internal domains and infrastructure details are omitted.", "Mô hình service containerized; endpoint và cấu hình thực tế không được hiển thị.": "Containerized service model; actual endpoints and configuration are not shown.", "Sơ đồ logic khái quát, không mô tả cấu hình tổng đài thực tế.": "High-level logical diagram, not the actual PBX configuration.", "Triển khai thực tế": "Practical implementation", "Giá trị": "Value", "Kết quả / giá trị": "Outcome / value"};
+  const orig = new WeakMap(), origAttr = new WeakMap();
+  let lang = 'vi';
+  root.dataset.theme = root.dataset.theme || 'dark';
+  function ui() {
+    const vi = lang === 'vi', dark = root.dataset.theme !== 'light';
+    $('#lang').textContent = vi ? 'EN' : 'VI';
+    $('#lang').setAttribute('aria-label', vi ? 'Switch to English' : 'Chuyển sang tiếng Việt');
+    $('#theme').textContent = dark ? (vi ? 'Sáng' : 'Light') : (vi ? 'Tối' : 'Dark');
+    $('#theme').setAttribute('aria-label', dark ? (vi ? 'Chuyển sang giao diện sáng' : 'Switch to light theme') : (vi ? 'Chuyển sang giao diện tối' : 'Switch to dark theme'));
+    $('meta[name=theme-color]').content = dark ? '#101311' : '#eef1ec';
+  }
+  function applyLang(l) {
+    lang = l; root.lang = l;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) {
+      const n = w.currentNode;
+      if (n.parentElement.closest('script,.tb')) continue;
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const o = orig.get(n), k = o.trim();
+      if (EN[k]) n.nodeValue = l === 'en' ? o.replace(k, () => EN[k]) : o;
+    }
+    $$('[aria-label]:not(.tb)').forEach(el => {
+      if (!origAttr.has(el)) origAttr.set(el, el.getAttribute('aria-label'));
+      const o = origAttr.get(el);
+      el.setAttribute('aria-label', l === 'en' && EN[o] ? EN[o] : o);
+    });
+    ui();
+  }
+  $('#lang').addEventListener('click', () => { const l = lang === 'vi' ? 'en' : 'vi'; store.set('lang', l); applyLang(l); });
+  $('#theme').addEventListener('click', () => { const t = root.dataset.theme === 'light' ? 'dark' : 'light'; root.dataset.theme = t; store.set('theme', t); ui(); });
+  applyLang(store.get('lang') === 'en' ? 'en' : 'vi');
+})();
 </script>
 </body>
 </html>
