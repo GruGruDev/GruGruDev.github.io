@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bug — IT Infrastructure &amp; Security</title>
-<meta name="description" content="Portfolio của Nguyễn Trí Tài (Bug): IT Infrastructure, System Administration, Network Security, AWS S3/MinIO, backup và automation.">
+<meta name="description" content="Portfolio của Nguyễn Trí Tài (Bug): IT Infrastructure, DevOps Automation, Network Security, AWS S3/MinIO, backup và Nexus Control Plane.">
 <meta name="theme-color" content="#101311">
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bug — IT Infrastructure &amp; Security">
 <meta property="og:description" content="Giữ hệ thống vận hành. Giữ dữ liệu an toàn.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Trí Tài","alternateName":"Bug","jobTitle":"IT Infrastructure & Security Engineer","sameAs":["https://github.com/GruGruDev","https://www.linkedin.com/in/nguyentritai2108/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Trí Tài","alternateName":"Bug","jobTitle":"IT Infrastructure, DevOps & Security Engineer","sameAs":["https://github.com/GruGruDev","https://www.linkedin.com/in/nguyentritai2108/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -209,6 +209,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
   <div class="section-head"><h2 id="h-cases">Từ vấn đề đến kết quả</h2><p class="sub">Các dự án triển khai hạ tầng và tự động hóa vận hành được khái quát hóa để bảo mật thông tin nội bộ (đã lược bỏ domain, IP, thông số định danh).</p></div>
 
   <article class="case">
+    <header><h3>Nexus Control Plane — Điều hành hạ tầng tập trung</h3><p class="kind">DevOps Control Plane · Agent API · RBAC · MinIO S3</p>
+      <svg class="dia" viewBox="0 0 360 124" role="img" aria-label="Sơ đồ Nexus Control Plane điều khiển các máy chủ qua Agent API, kiểm tra cấu hình và sao lưu MinIO S3.">
+        <g class="good"><rect x="8" y="12" width="100" height="34" rx="4"/><text x="58" y="33" text-anchor="middle">Web Panel</text><rect x="130" y="12" width="100" height="34" rx="4"/><text x="180" y="33" text-anchor="middle">Control API</text><rect x="252" y="12" width="100" height="34" rx="4"/><text x="302" y="33" text-anchor="middle">Node Agent</text></g>
+        <path class="ln" d="M108 29H130M230 29H252M302 46V78H120V92M302 78H255V92"/>
+        <rect x="44" y="92" width="152" height="26" rx="4"/><text x="120" y="109" text-anchor="middle">PM2 / Systemd / DB</text>
+        <rect x="208" y="92" width="144" height="26" rx="4"/><text x="280" y="109" text-anchor="middle">MinIO S3 Backup</text>
+      </svg>
+      <p class="dcap">Mô hình điều hành tập trung qua Agent API kèm kiểm tra cú pháp, rollback và bảo mật đa tầng.</p>
+    </header>
+    <dl>
+      <div class="blk problem"><dt>Vấn đề</dt><dd>Thao tác SSH thủ công vào từng máy chủ để deploy, kiểm tra tiến trình, đổi cấu hình hay quản lý dự án lặp lại nhiều lần, dễ sai sót và khó kiểm soát quyền truy cập.</dd></div>
+      <div class="blk solution">
+        <div><dt>Hướng tiếp cận</dt><dd>Xây dựng bảng điều khiển hạ tầng tập trung giao tiếp qua Agent API trên từng máy chủ, chuẩn hóa luồng deploy/rollback, kiểm tra cú pháp trước khi áp dụng và phân quyền chặt chẽ.</dd></div>
+        <div><dt>Triển khai</dt><dd>Phát triển Nexus Control Plane giám sát tài nguyên và tiến trình (PM2, Systemd, Static) theo thời gian thực; hỗ trợ deploy/rollback Git, chỉnh sửa .env, kiểm tra cú pháp Nginx, quản lý cronjob, chuyển đổi DB dự phòng, sao lưu MinIO S3 và bảo mật qua RBAC (SUPERADMIN, DEPLOYER, VIEWER), khóa dịch vụ lõi, 2FA, IP Whitelist cùng tự phục hồi agent khi mất kết nối.</dd></div>
+        <div class="out"><dt>Kết quả</dt><dd>Thay thế thao tác SSH rời rạc bằng quy trình điều hành tập trung an toàn, giảm lỗi cấu hình nhờ kiểm tra trước khi deploy và tăng tốc xử lý sự cố/rollback.</dd></div>
+      </div>
+    </dl>
+  </article>
+
+  <article class="case">
     <header><h3>Quản lý tài sản CNTT tập trung với Snipe-IT</h3><p class="kind">IT Operations · Asset Management</p>
       <svg class="dia" viewBox="0 0 360 124" role="img" aria-label="Sơ đồ triển khai Snipe-IT trên Linux với Nginx và MariaDB.">
         <g class="good"><rect x="8" y="12" width="100" height="34" rx="4"/><text x="58" y="33" text-anchor="middle">IT / User</text><rect x="130" y="12" width="100" height="34" rx="4"/><text x="180" y="33" text-anchor="middle">Nginx</text><rect x="252" y="12" width="100" height="34" rx="4"/><text x="302" y="33" text-anchor="middle">Snipe-IT</text></g>
@@ -297,10 +317,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
       <div>
         <h3>IT Infrastructure &amp; Operations</h3>
         <p>
-          Quản trị hạ tầng mạng (MikroTik, VLAN, VPN, Firewall), máy chủ Linux/Windows, 
-          Google Workspace và object storage (AWS S3, MinIO). Triển khai chiến lược backup 
-          đa tầng kèm restore test, tự động hóa phân quyền dữ liệu, giám sát vận hành qua 
-          Telegram Bot và hệ thống quản lý tài sản CNTT tập trung (Snipe-IT).
+          Quản trị hạ tầng mạng (MikroTik, VLAN, VPN, Firewall), máy chủ Linux/Windows,
+          Google Workspace và object storage (AWS S3, MinIO). Phát triển Nexus Control Plane
+          điều hành cụm máy chủ/dự án tập trung, triển khai backup đa tầng kèm restore test,
+          tự động hóa phân quyền dữ liệu, cảnh báo qua Telegram Bot và quản lý tài sản Snipe-IT.
         </p>
       </div>
     </li>
@@ -309,8 +329,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
       <div>
         <h3>Information Technology — Dalat College</h3>
         <p>
-          Tốt nghiệp chuyên ngành Công nghệ Thông tin · GPA 3.7 / 4.0.<br>
-          Đồng thời vừa học vừa làm trong suốt 2 năm tại vị trí IT Infrastructure &amp; Operations.
+          Cao đẳng Công nghệ Thông tin · GPA 3.7 / 4.0.<br>
+          Vừa học vừa làm thực chiến trong lĩnh vực hạ tầng và vận hành hệ thống.
         </p>
       </div>
     </li>
@@ -319,9 +339,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 
 <section class="section contact" id="lien-he" aria-labelledby="h-contact"><div class="wrap">
   <h2 id="h-contact">Cùng xây dựng hệ thống ổn định hơn.</h2>
-  <p class="sub">Nếu bạn đang tìm kỹ sư IT Infrastructure, System Administration hoặc IT Operations với tư duy vận hành thực tế và coi trọng bảo mật, hãy kết nối với tôi.</p>
+  <p class="sub">Nếu bạn đang tìm kỹ sư IT Infrastructure, DevOps/Automation hoặc System &amp; Security với tư duy vận hành thực tế và coi trọng bảo mật, hãy kết nối với tôi.</p>
   <a class="mail" href="mailto:nguyentritai210804@gmail.com">nguyentritai210804@gmail.com</a>
-  
+
   <div class="links"><a href="cv.pdf" data-cv download>Tải CV<span>PDF</span></a><a href="https://github.com/GruGruDev" target="_blank" rel="noopener">GitHub<span>GruGruDev</span></a><a href="https://www.linkedin.com/in/nguyentritai2108/" target="_blank" rel="noopener">LinkedIn<span>nguyentritai2108</span></a></div>
 </div></section>
 </main>
@@ -424,6 +444,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
     "Hướng tiếp cận": "Approach",
     "Triển khai": "Implementation",
     "Kết quả": "Outcome",
+    "Nexus Control Plane — Điều hành hạ tầng tập trung": "Nexus Control Plane — Centralized Infrastructure Control",
+    "DevOps Control Plane · Agent API · RBAC · MinIO S3": "DevOps Control Plane · Agent API · RBAC · MinIO S3",
+    "Sơ đồ Nexus Control Plane điều khiển các máy chủ qua Agent API, kiểm tra cấu hình và sao lưu MinIO S3.": "Nexus Control Plane diagram managing servers via Agent API, config checks, and MinIO S3 backups.",
+    "Mô hình điều hành tập trung qua Agent API kèm kiểm tra cú pháp, rollback và bảo mật đa tầng.": "Centralized control model via Agent API with syntax checks, rollbacks, and multi-layer security.",
+    "Thao tác SSH thủ công vào từng máy chủ để deploy, kiểm tra tiến trình, đổi cấu hình hay quản lý dự án lặp lại nhiều lần, dễ sai sót và khó kiểm soát quyền truy cập.": "Manual SSH operations per server for deployments, process checks, config edits, and project setup were repetitive, error-prone, and harder to audit.",
+    "Xây dựng bảng điều khiển hạ tầng tập trung giao tiếp qua Agent API trên từng máy chủ, chuẩn hóa luồng deploy/rollback, kiểm tra cú pháp trước khi áp dụng và phân quyền chặt chẽ.": "Built a centralized control panel communicating via node Agent APIs, standardizing deploy/rollback flows, pre-apply syntax checks, and strict access control.",
+    "Phát triển Nexus Control Plane giám sát tài nguyên và tiến trình (PM2, Systemd, Static) theo thời gian thực; hỗ trợ deploy/rollback Git, chỉnh sửa .env, kiểm tra cú pháp Nginx, quản lý cronjob, chuyển đổi DB dự phòng, sao lưu MinIO S3 và bảo mật qua RBAC (SUPERADMIN, DEPLOYER, VIEWER), khóa dịch vụ lõi, 2FA, IP Whitelist cùng tự phục hồi agent khi mất kết nối.": "Developed Nexus Control Plane for real-time resource and process monitoring (PM2, Systemd, Static); Git deploy/rollback, .env editing, Nginx syntax validation, cron management, failover DB switching, MinIO S3 backups, and defense-in-depth security via RBAC (SUPERADMIN, DEPLOYER, VIEWER), core service locks, 2FA, IP Whitelist, and automatic agent recovery on disconnect.",
+    "Thay thế thao tác SSH rời rạc bằng quy trình điều hành tập trung an toàn, giảm lỗi cấu hình nhờ kiểm tra trước khi deploy và tăng tốc xử lý sự cố/rollback.": "Replaced fragmented SSH routines with centralized, safer operations, cut configuration mistakes via pre-deploy checks, and sped up incident recovery/rollbacks.",
+    "MinIO S3 Backup": "MinIO S3 Backup",
     "Quản lý tài sản CNTT tập trung với Snipe-IT": "Centralized IT asset management with Snipe-IT",
     "IT Operations · Asset Management": "IT Operations · Asset Management",
     "Sơ đồ triển khai Snipe-IT trên Linux với Nginx và MariaDB.": "Deployment diagram of Snipe-IT on Linux with Nginx and MariaDB.",
@@ -460,12 +489,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
     "Quá trình phát triển từ nền tảng hệ thống đến vận hành hạ tầng thực tế.": "Progression from systems fundamentals to hands-on infrastructure operations.",
     "10/2024 – Hiện tại": "10/2024 – Present",
     "IT Infrastructure & Operations": "IT Infrastructure & Operations",
-    "Quản trị hạ tầng mạng (MikroTik, VLAN, VPN, Firewall), máy chủ Linux/Windows, Google Workspace và object storage (AWS S3, MinIO). Triển khai chiến lược backup đa tầng kèm restore test, tự động hóa phân quyền dữ liệu, giám sát vận hành qua Telegram Bot và hệ thống quản lý tài sản CNTT tập trung (Snipe-IT).": "Operating network infrastructure (MikroTik, VLAN, VPN, Firewall), Linux/Windows servers, Google Workspace, and object storage (AWS S3, MinIO). Implemented multi-tier backup strategies with regular restore testing, automated data access control, operational monitoring via Telegram Bot, and centralized IT asset management with Snipe-IT.",
+    "Quản trị hạ tầng mạng (MikroTik, VLAN, VPN, Firewall), máy chủ Linux/Windows, Google Workspace và object storage (AWS S3, MinIO). Phát triển Nexus Control Plane điều hành cụm máy chủ/dự án tập trung, triển khai backup đa tầng kèm restore test, tự động hóa phân quyền dữ liệu, cảnh báo qua Telegram Bot và quản lý tài sản Snipe-IT.": "Operating network infrastructure (MikroTik, VLAN, VPN, Firewall), Linux/Windows servers, Google Workspace, and object storage (AWS S3, MinIO). Built Nexus Control Plane for centralized server/project control, multi-tier backups with restore tests, automated access control, Telegram Bot alerts, and Snipe-IT asset management.",
     "Học vấn": "Education",
     "Information Technology — Dalat College": "Information Technology — Dalat College",
-    "Tốt nghiệp chuyên ngành Công nghệ Thông tin · GPA 3.7 / 4.0.\n          Đồng thời vừa học vừa làm trong suốt 2 năm tại vị trí IT Infrastructure & Operations.": "Information Technology major · GPA 3.7 / 4.0.\n          Completed the degree while working full-time in IT Infrastructure & Operations for 2 years.",
+    "Cao đẳng Công nghệ Thông tin · GPA 3.7 / 4.0.\n          Vừa học vừa làm thực chiến trong lĩnh vực hạ tầng và vận hành hệ thống.": "Associate degree in Information Technology · GPA 3.7 / 4.0.\n          Completed the program while working hands-on in IT infrastructure and operations.",
     "Cùng xây dựng hệ thống ổn định hơn.": "Let’s build more reliable systems.",
-    "Nếu bạn đang tìm kỹ sư IT Infrastructure, System Administration hoặc IT Operations với tư duy vận hành thực tế và coi trọng bảo mật, hãy kết nối với tôi.": "If you are looking for an IT Infrastructure, System Administration, or IT Operations engineer with a practical, security-minded approach, let’s connect.",
+    "Nếu bạn đang tìm kỹ sư IT Infrastructure, DevOps/Automation hoặc System & Security với tư duy vận hành thực tế và coi trọng bảo mật, hãy kết nối với tôi.": "If you are looking for an IT Infrastructure, DevOps/Automation, or System & Security engineer with a practical, security-minded approach, let’s connect.",
     "Lịch chạy": "Scheduler",
     "Quyền Drive": "Drive ACL",
     "Cảnh báo": "Alerts",
